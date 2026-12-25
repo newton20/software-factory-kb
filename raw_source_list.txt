@@ -147,3 +147,7 @@ https://claude.dev/blog/the-work-after-you-open-a-pr/
 https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic
 https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/
 https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/
+https://x.com/0xRajat/status/2136416615789117623
+https://x.com/0xkvro/status/2135740702583599275
+https://news.ycombinator.com/item?id=51028083
+https://x.com/indexsy/status/2136248928584802562
