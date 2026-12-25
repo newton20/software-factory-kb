@@ -218,3 +218,9 @@ Append-only log of all operations.
 - **2026-12-25T04:51:36.283Z** — Batch ingest complete: 8 fetched, 0 skipped, 0 failed from 8 URLs
 - **2026-12-25T05:08:21.431Z** — PR #11 (bcherny thread and seven Anthropic articles) merged by hand at the owner's request, because the daily job does not take web pages. Corrected publish dates, authors and formatting in the seven web files (clean Markdown from the site for five, a new HTML conversion for two).
 - **2026-12-25T05:08:21.431Z** — Compiled 8 sources into 13 articles. 0 new articles, 13 updated; build brief and kickoff task updated. Independent review found 29 problems, all fixed. 14 health issues (0 errors), same as before. 10 sources from PRs #9 and #10 stay for the weekly job.
+
+- **2026-12-25T17:00:30.977Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/0xRajat/status/2136416615789117623 → raw/0xRajat-2136416615789117623.md (47 replies)
+- **2026-12-25T17:00:31.856Z** — Ingested X Article via x_api_v2_article_plain_text: https://x.com/0xkvro/status/2135740702583599275 → raw/0xkvro-2135740702583599275.md (37 replies)
+- **2026-12-25T17:00:45.100Z** — Ingested Hacker News item: https://news.ycombinator.com/item?id=51028083 → raw/news-ycombinator-com-item-51028083.md
+- **2026-12-25T17:00:45.886Z** — Ingested tweet via x_api_v2_note_tweet_text: https://x.com/indexsy/status/2136248928584802562 → raw/indexsy-2136248928584802562.md (22 replies)
+- **2026-12-25T17:00:45.888Z** — Batch ingest complete: 4 fetched, 0 skipped, 0 failed from 4 URLs
