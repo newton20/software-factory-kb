@@ -1278,5 +1278,51 @@
     ],
     "fetched_at": "2026-12-25T17:00:45.886Z",
     "replies_fetched": 22
+  },
+  "https://news.ycombinator.com/item?id=51055600": {
+    "status": "fetched",
+    "file": "raw/news-ycombinator-com-item-51055600.md",
+    "type": "forum_thread",
+    "source_method": "hn_algolia_api",
+    "comments": 111,
+    "fetched_at": "2026-12-26T17:00:58.619Z"
+  },
+  "https://x.com/HiTw93/status/2136827637171732903": {
+    "status": "fetched",
+    "file": "raw/HiTw93-2136827637171732903.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-26T17:00:59.641Z",
+    "replies_fetched": 48
+  },
+  "https://x.com/ArtificialAnlys/status/2136162065693966674": {
+    "status": "fetched",
+    "file": "raw/ArtificialAnlys-2136162065693966674.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-26T17:01:00.552Z",
+    "replies_fetched": 104
+  },
+  "https://x.com/ArtificialAnlys/status/2135920927972237477": {
+    "status": "fetched",
+    "file": "raw/ArtificialAnlys-2135920927972237477.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2026-12-26T17:01:01.387Z",
+    "replies_fetched": 103
+  },
+  "https://x.com/Stephan007/status/2136755093168955855": {
+    "status": "fetched",
+    "file": "raw/Stephan007-2136755093168955855.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://github.com/stephanj/proof-driven-development"
+    ],
+    "fetched_at": "2026-12-26T17:01:02.160Z",
+    "replies_fetched": 2
   }
 }
