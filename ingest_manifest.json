@@ -1577,5 +1577,56 @@
     "links_found": [],
     "fetched_at": "2026-12-31T17:00:33.582Z",
     "replies_fetched": 22
+  },
+  "https://x.com/BHolmesDev/status/2138680056377401591": {
+    "status": "fetched",
+    "file": "raw/BHolmesDev-2138680056377401591.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2138665421515427840"
+    ],
+    "fetched_at": "2027-01-01T17:00:35.368Z",
+    "replies_fetched": 104
+  },
+  "https://x.com/hexudong08/status/2138545081485590529": {
+    "status": "fetched",
+    "file": "raw/hexudong08-2138545081485590529.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2137478849034366977"
+    ],
+    "fetched_at": "2027-01-01T17:00:36.143Z",
+    "replies_fetched": 3
+  },
+  "https://x.com/hexudong08/status/2138917916255105347": {
+    "status": "fetched",
+    "file": "raw/hexudong08-2138917916255105347.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2027-01-01T17:00:36.867Z",
+    "replies_fetched": 4
+  },
+  "https://x.com/rentierdigital/status/2138271073997095385": {
+    "status": "fetched",
+    "file": "raw/rentierdigital-2138271073997095385.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2138266477954203648"
+    ],
+    "fetched_at": "2027-01-01T17:00:37.626Z",
+    "replies_fetched": 10
+  },
+  "https://x.com/JakeMRuth/status/2138697964323319870": {
+    "status": "fetched",
+    "file": "raw/JakeMRuth-2138697964323319870.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2027-01-01T17:00:38.381Z",
+    "replies_fetched": 26
   }
 }
