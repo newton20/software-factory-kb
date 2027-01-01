@@ -30,9 +30,16 @@ sources:
   - raw/anthropic-com-research-redesigning-source-control.md
   - raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
   - raw/bcherny-2135821781680509089.md
-source_count: 27
+  - raw/JakeMRuth-2137226501023998063.md
+  - raw/JakeMRuth-2138697964323319870.md
+  - raw/andyasprou-2137651080490029127.md
+  - raw/hexudong08-2138545081485590529.md
+  - raw/BHolmesDev-2138680056377401591.md
+  - raw/github-com-stablyai-orca-pr-90385.md
+  - raw/github-com-stablyai-orca-pr-92091.md
+source_count: 34
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Persistent Bot Workspaces: Orca and What to Copy
@@ -97,6 +104,8 @@ An inbox does not create attention. During the stream, Liang's own bot showed 13
 
 What makes an item quick to decide is its content. Liang refuses any proposal with a single option: it must show alternatives and say why one was chosen [Source: raw/youtube-cNn7L4-tmKs.md]. [Human Attention and Approval Gates](human-attention-and-approval-gates.md) has more on this.
 
+Two other setups offer ideas for the list itself. Jake Ruth's feed is "a list of items ordered by priority and grouped by type of work", with blocked agents at the top [Source: raw/JakeMRuth-2137226501023998063.md]. Polaris keeps a shared board on which one agent claims a bug before it starts, "so two other sessions do not open duplicate PRs" [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_0.jpg]. Polaris sells that board, so this is a vendor's description.
+
 ## The LLM Council, and why its use shrank
 
 In September Liang ran about 400 agents. Three to five models did each task separately and scored each other blind, and a chairman chose. A feature took 15 to 25 agents. By December she ran about 100, because newer models needed fewer rounds. Several models now work together only on very hard designs and on the last review before merge, and one model writes the code [Source: raw/youtube-cNn7L4-tmKs.md]. Her slide says "run council in the last critical step" [Source: raw/sunyuzheng-2134418570889351257.md; image 2134418570889351257_0.jpg].
@@ -117,6 +126,8 @@ Orca documents four places where work can run [Source: raw/orca-dev-docs-ways-to
 | Cloud VM per workspace | A fresh machine from a recipe, in your own cloud account | Isolated work that is deleted afterwards |
 
 Sessions on an SSH host keep running when the desktop app closes [Source: raw/orca-dev-docs-ssh.md]. A bot stays on the computer picked for it [Source: raw/orca-dev-docs-bots.md]. A coordinator can start a worker on another paired machine by naming it with `--on <server>` [Source: raw/orca-dev-docs-cli-orchestration.md].
+
+Check what happens when the controlling machine sleeps. In Ruth's setup, the clock that starts every loop runs on a laptop. Ruth's diagram says that nothing runs when the Mac is asleep or Herdr, the terminal tool, is closed, and that this "cost 21 hours this weekend" [Source: raw/JakeMRuth-2137226501023998063.md; image 2137226501023998063_0.jpg]. Xudong describes Herdr differently. Its agents run in a separate server, so closing the window does not stop them. A reboot does, and they do not start again by themselves [Source: raw/hexudong08-2138545081485590529.md]. Ruth gives most units of work their own dev box and calls isolated boxes "a very important primitive" [Source: raw/JakeMRuth-2137226501023998063.md].
 
 **The pages held here do not describe placement by free memory.** Liang links several machines and has a bot watch each one's memory and CPU and send work to the least busy one [Source: raw/youtube-cNn7L4-tmKs.md]. The documentation describes naming a machine or matching one that has the project ready, and points to a separate placement guide that is not in this knowledge base [Source: raw/orca-dev-docs-cli-orchestration.md]. It does cover the related risk: by default nothing caps a terminal's memory, so "one runaway job can push the whole server into the kernel's out-of-memory killer". On Linux, `ORCA_TERMINAL_MEMORY_MAX` sets a cap for each terminal [Source: raw/orca-dev-docs-remote-servers.md].
 
@@ -140,7 +151,16 @@ Each worktree has its own branch, files and agent terminals [Source: raw/orca-de
 
 ## Reaching bots from team chat
 
-The connector table lists Telegram, Feishu/Lark, iMessage, Slack, Discord, GitHub, Linear, Google and webhooks. **Microsoft Teams is not in it** [Source: raw/orca-dev-docs-bots-connectors.md]. A team on Teams would have to build that part. Warp's commercial factory product does list Teams as an integration [Source: raw/docs-warp-dev-platform-software-factory.md].
+The connector table lists Telegram, Feishu/Lark, iMessage, Slack, Discord, GitHub, Linear, Google and webhooks [Source: raw/orca-dev-docs-bots-connectors.md]. Microsoft Teams was not in it when this page was saved in December, and it still was not on January 1, 2027.
+
+**A Teams connector does exist in Orca's code.** Orca's developers merged it in late December. Four points matter before you plan around it:
+
+- **Orca decides who gets it.** Its cloud switches Teams on for each account [Source: raw/github-com-stablyai-orca-pr-90385.md]. A pull request from December 29 says "Teams is off for everyone" [Source: raw/github-com-stablyai-orca-pr-92091.md].
+- **It needs your company's administrators.** Setup "needs up to two admins of the company". Companies that take no apps directly can upload a file instead [Source: raw/github-com-stablyai-orca-pr-90385.md].
+- **It uses Orca Cloud.** A message in a Teams channel reaches the bot through the vendor's servers [Source: raw/github-com-stablyai-orca-pr-92091.md].
+- **It was barely tested in public.** Both pull requests say that they were not tried with a real Microsoft account or with real Teams [Source: raw/github-com-stablyai-orca-pr-90385.md] [Source: raw/github-com-stablyai-orca-pr-92091.md].
+
+Warp's commercial factory product [Source: raw/docs-warp-dev-platform-software-factory.md] and its Open Factory Spec [Source: raw/BHolmesDev-2138680056377401591.md] both list Teams as an integration. No source here describes using it.
 
 Slack, Discord, GitHub, Linear and webhooks pass through the vendor's Orca Cloud [Source: raw/orca-dev-docs-bots-connectors.md]. It holds requests for up to a day when the computer is asleep, and webhook bodies for up to seven days [Source: raw/orca-dev-docs-bots-security.md]. A self-built version can avoid that hop, which may matter for company data.
 
@@ -182,6 +202,8 @@ An article published by the community that hosted the stream, labelled "100% AI 
 - What the author values in Orca is one entry point for several vendors, sessions that survive a closed window, and remote access.
 
 Asked why Orca does not work on verification, Liang said her company spent one to two years on AI testing and then the next model made that work unnecessary [Source: raw/youtube-cNn7L4-tmKs.md]. Several repliers called verification the real limit, and one called running 100 agents a gimmick [Source: raw/sunyuzheng-2134418570889351257.md]. Host Yuzheng Sun, who says they invested in Orca, added that most people do not have 100 things to do [Source: raw/sunyuzheng-2134418570889351257.md].
+
+Ruth adds a warning about size: "over engineering" is what kills these systems [Source: raw/JakeMRuth-2137226501023998063.md]. In Ruth's setup, memory is plain files and no loop depends on another [Source: raw/JakeMRuth-2137226501023998063.md]. Ruth's advice for a start is to find one flow you already repeat, and "just automate that" [Source: raw/JakeMRuth-2138697964323319870.md].
 
 ## What to copy in a smaller version
 
@@ -232,6 +254,13 @@ Orca's license allows reuse of its code [Source: raw/stablyai-orca.md]. The `llm
 - [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md): "superfan" bots that each watch one component (vendor)
 - [raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md](../raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md): a long-running session that watched one service (vendor)
 - [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md): Boris Cherny's weekly maintenance jobs, with a reply on overlapping fixes
+- [raw/JakeMRuth-2137226501023998063.md](../raw/JakeMRuth-2137226501023998063.md) — a decision feed, one dev box per unit of work, and the cost of a sleeping laptop (X post with a diagram)
+- [raw/JakeMRuth-2138697964323319870.md](../raw/JakeMRuth-2138697964323319870.md) — start with one flow (X post)
+- [raw/andyasprou-2137651080490029127.md](../raw/andyasprou-2137651080490029127.md) — a shared board where agents claim bugs (X post with four pages; vendor)
+- [raw/hexudong08-2138545081485590529.md](../raw/hexudong08-2138545081485590529.md) — what survives a closed terminal and a reboot (X article)
+- [raw/BHolmesDev-2138680056377401591.md](../raw/BHolmesDev-2138680056377401591.md) — a second vendor source that lists Microsoft Teams (X article by a vendor employee)
+- [raw/github-com-stablyai-orca-pr-90385.md](../raw/github-com-stablyai-orca-pr-90385.md) — how Orca's Teams connector is set up and switched on (GitHub pull request; vendor)
+- [raw/github-com-stablyai-orca-pr-92091.md](../raw/github-com-stablyai-orca-pr-92091.md) — starting work from a Teams message, and the connector's state on December 29 (GitHub pull request; vendor)
 
 ## Related
 

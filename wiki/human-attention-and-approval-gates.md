@@ -46,9 +46,14 @@ sources:
   - raw/news-ycombinator-com-item-51019266.md
   - raw/noahevans-2135839857742139567.md
   - raw/trq212-2136923689232855137.md
-source_count: 43
+  - raw/JakeMRuth-2137226501023998063.md
+  - raw/JakeMRuth-2138697964323319870.md
+  - raw/8eightballz8-2137230564193341839.md
+  - raw/BHolmesDev-2138414486814089223.md
+  - raw/addyosmani-2138534760326774900.md
+source_count: 48
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Human Attention and Approval Gates
@@ -146,6 +151,8 @@ Orca's team (a vendor describing itself) attacks the cost of a decision from two
 
 The form of the evidence matters too. Thariq Shihipar of the Claude Code team says "I tend to not actually read more than a 100-line Markdown file" and asks for an HTML page instead, for example the diff with margin notes colored by severity [Source: raw/claude-dev-blog-using-claude-code-the-unreasonable-effectiveness-of-htm.md]. Boris Cherny often attaches interactive explainers to code reviews [Source: raw/bcherny-2135821781680509089.md]. These are personal preferences, not test results. A commenter on Cherny's thread describes the problem that they address: too much AI output to read, "so I end up rubber-stamping it" [Source: raw/bcherny-2135821781680509089.md].
 
+Jake Ruth, an engineer at PostHog, builds a whole personal factory around this idea. Its purpose is "a feed of only actionable/tasteful decisions" [Source: raw/JakeMRuth-2137226501023998063.md], and Ruth would call it "My engineering cockpit" instead of a factory [Source: raw/JakeMRuth-2138697964323319870.md]. Agents that are stuck on a permission or a sign-in come first in the feed. It also holds reviews, pull requests that wait for a comment, a merge or a matter of taste, and ideas for improving the factory [Source: raw/JakeMRuth-2137226501023998063.md].
+
 ### Ask for the decisions you did not make
 
 A request never covers everything, and an agent fills the gaps without saying so. Thariq Shihipar, whose employer makes Claude Code, asks the agent to keep a list while it works. The list holds the taste and design choices that the request did not cover, each with the options the agent considered, and it arrives at the end [Source: raw/trq212-2136923689232855137.md]. The post was widely shared but reports no results.
@@ -161,6 +168,8 @@ The replies also say when to ask, and what to do with the answers. All are opini
 
 Not everyone likes the idea. Answering an earlier comment by Antonio Viggiano that is not in the saved thread, Thariq says that it is hard to do this on every prompt, and that it is "opinionated enough that it's not clear everyone wants this". Viggiano replies that it feels like "a product failure" when users must learn such prompts, and no further answer is recorded. Yugander warns that with many such prompts, the agent starts to forget them [Source: raw/trq212-2136923689232855137.md].
 
+8ballz tried the prompt on one task, a New Year's countdown page, eight times with it and eight times without. Five of the plain pages were a skyline at night. None of the pages made with the prompt were, though three of those eight shared another idea, champagne. Each of the eight came with a list of 13 to 17 choices, so 8ballz could say "use the other one" instead of "make it better" [Source: raw/8eightballz8-2137230564193341839.md]. The list also has a blind spot: "On January 2 all 16 pages start counting to 2028. Not one list told me" [Source: raw/8eightballz8-2137230564193341839.md].
+
 **Compiler analysis.** This is the one-way door rule from [the section on risk](#spend-attention-by-risk-blast-radius-and-one-way-doors), applied inside a single task. The list depends on the agent noticing that it made a choice, so it does not replace testing [Source: raw/trq212-2136923689232855137.md].
 
 ## Chief-of-staff approver agents
@@ -170,6 +179,10 @@ One team handed the "Approve" button itself to an agent. Its Chief of Staff agen
 ## What still needs a human
 
 Practitioners draw the line in similar places. A game developer keeps "the design (what goes in, what doesn't), the taste", difficulty philosophy, story and tone, and playing, and writes the split down for the agent: "Ask when a design decision is theirs" [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md]. An Ask HN poster who stopped reviewing code still keeps "big picture" decisions such as deployment and storage [Source: raw/last30days-ai-software-factory-and-agent-factory-2026-12-15.md]. AccuMate's QA owner "decides what correct means", and every PR template says "An agent wrote it, I'm the one accountable for it" [Source: raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md]. Osmani's outer loop is deciding whether the approach is right, approving, and carrying "the consequences of being wrong" [Source: raw/addyosmani-com-blog-software-factories.md]; Julien Avezou's version is "Automate execution, not accountability" [Source: raw/dev-to-javz-a-practical-guide-to-engineering-with-ai-agents-442j.md].
+
+> CONTRADICTION: Ben Holmes of Warp, a vendor, writes that "2027 is the year you trust your agents and stop reviewing code line-by-line" [Source: raw/BHolmesDev-2138414486814089223.md]. In a reply, siddhantjawa is not convinced: "tests catch what you thought of, reading the diff is how you notice it built a second way of doing something you already had" [Source: raw/BHolmesDev-2138414486814089223.md].
+
+Addy Osmani recommends Holmes's longer article on verification and adds a condition: "Keep humans reviewing the verification layers too. Don't assume they are perfect" [Source: raw/addyosmani-2138534760326774900.md].
 
 ## The cost to the human: hard decisions and WIP overload
 
@@ -232,6 +245,11 @@ A Harvard study of 655 firms, as cited by Anthropic, found that coding agents ra
 - [raw/news-ycombinator-com-item-51019266.md](../raw/news-ycombinator-com-item-51019266.md) — human reviewers in METR's test of Anthropic's monitoring (HN thread quoting the report)
 - [raw/noahevans-2135839857742139567.md](../raw/noahevans-2135839857742139567.md) — 492 agent-filed issues sorted by who has to act, with replies (X post and screenshot)
 - [raw/trq212-2136923689232855137.md](../raw/trq212-2136923689232855137.md) — having the agent list the choices it made alone, with replies on when to ask first (X post by a vendor employee)
+- [raw/JakeMRuth-2137226501023998063.md](../raw/JakeMRuth-2137226501023998063.md) — a factory built around a feed of decisions (X post and replies)
+- [raw/JakeMRuth-2138697964323319870.md](../raw/JakeMRuth-2138697964323319870.md) — the factory as a cockpit for one engineer (X post)
+- [raw/8eightballz8-2137230564193341839.md](../raw/8eightballz8-2137230564193341839.md) — 16 runs of one prompt with and without a list of the agent's own choices (X post)
+- [raw/BHolmesDev-2138414486814089223.md](../raw/BHolmesDev-2138414486814089223.md) — a call to stop reading code line by line, and an objection (X post by a vendor employee, with replies)
+- [raw/addyosmani-2138534760326774900.md](../raw/addyosmani-2138534760326774900.md) — people should keep reviewing the checks themselves (X post)
 
 ## Related
 

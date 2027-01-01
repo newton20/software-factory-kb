@@ -45,9 +45,12 @@ sources:
   - raw/0xkvro-2135740702583599275.md
   - raw/hboon-2136446863888801935.md
   - raw/news-ycombinator-com-item-51055600.md
-source_count: 42
+  - raw/nginitycloud-2137740950126403889.md
+  - raw/decocereus-2137203799962091774.md
+  - raw/vela_gao-2137288928940236959.md
+source_count: 45
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Entropy, Model Churn and the Bitter Lesson
@@ -130,6 +133,10 @@ Yar does not say whether the skill failed to load or the agent skipped it. The r
 Small tests support trimming. A plain request beat a four-step prompt routine in Xudong's blind comparison, on three tasks with one run each [Source: raw/hexudong08-2132838435173843139.md]. In Paul Iusztin's benchmark, which built one app from scratch, a bare Claude Code setup scored 95% against 90% for a full software factory. The article does not say how many of its 90 runs tested the factory [Source: raw/pauliusztin_-2133497938533884308.md]; [Agent Readiness](agent-readiness-preparing-the-codebase.md) works out a likely number. Paradigm reports the opposite for structure, on one optimization problem with its own harness: "Skills don't work, harnesses do". Prompts telling agents not to get stuck changed nothing, while a harness that replaced the agent did [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. A Salesforce AI Research benchmark paper finds that the same advice can be worth much more to a weaker model. Communication guidance taken from stronger models raised a weaker swarm's reward by about 27 percentage points, but had "limited and inconsistent benefits for stronger swarms" [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. The rest of that paper is in [Multi-Agent Coordination Failure Modes](multi-agent-coordination-failure-modes.md).
 
 **Compiler analysis.** Apart from the weaker swarm, written advice did little for scores in the tests above. Rules about how a swarm is organized may still save money: in the Salesforce paper's benchmarks, explicit ownership and stopping rules cut token use by at least 33% with performance preserved [Source: raw/omarsar0-2135028777868730520.md; image 2135028777868730520_0.jpg]. The post and the paper's first page do not say whether those rules were written instructions or enforced by the harness, so the saving cannot be credited to written advice. None of these tests measured whether advice goes stale from one model to the next.
+
+Two cases from late December add to this. In a test copy, Reza Rezvani moved 652 lines out of a `CLAUDE.md` and then chose to put one back. Every test answer was right without it, but the logs showed the agent searching old release notes to find out whether it could ignore a failing test [Source: raw/nginitycloud-2137740950126403889.md]. decocereus removed 49 of 92 skills. Passes on 16 held-out runs then rose from 9 to 14, though other parts of the setup changed in the same cleanup [Source: raw/decocereus-2137203799962091774.md; image 2137203799962091774_0.jpg].
+
+Not everything fades as models improve. Vela Gao sorted about 300 pull requests of agent fixes into 73 failure modes. In 46 of them, "the cause sat in data, state or code, so a smarter model wouldn't fix them". Another 10 got worse after a change of model or provider, and 8 appeared only on smaller models [Source: raw/vela_gao-2137288928940236959.md]. Gao still "removed a lot of harness that had become redundant", and keeps the parts that control what goes into the context and when a tool is called [Source: raw/vela_gao-2137288928940236959.md].
 
 Tools can go the same way as rules. hkpatel, who writes of "our cloud agents", removed the read, write and edit tools from a coding agent and left it with bash, the command line. "On the same 10 tasks, bash only used 20 to 38% fewer input tokens than having read, write and edit too", on GPT-6 Astra, GPT-6.3 Astra, Opus 5.5 and Opus 5.6. By hkpatel's count, about three in four of Opus 5.6's edits through bash were Python scripts, although nobody had asked for that. hkpatel credits the models: "it only became possible because the models got so strong." The agent kept a tool for viewing images and a way to run code [Source: raw/news-ycombinator-com-item-51055600.md].
 
@@ -237,6 +244,9 @@ Replies set limits on portability. Ilia Pomirchi says "Half of any harness is wo
 - [raw/0xkvro-2135740702583599275.md](../raw/0xkvro-2135740702583599275.md) — keeping rules, skills and checks portable between vendors; some replies promote products (X article)
 - [raw/hboon-2136446863888801935.md](../raw/hboon-2136446863888801935.md) — a rule that stopped working after AGENTS.md was trimmed, with replies on skills and compaction; some replies promote products (X post)
 - [raw/news-ycombinator-com-item-51055600.md](../raw/news-ycombinator-com-item-51055600.md) — a coding agent with bash as its only editing tool, and its limits; the author of the linked article says they run their own cloud agents, so this may be a vendor's account (HN thread)
+- [raw/nginitycloud-2137740950126403889.md](../raw/nginitycloud-2137740950126403889.md) — a 652-line cut in a test copy, with one rule put back (X article)
+- [raw/decocereus-2137203799962091774.md](../raw/decocereus-2137203799962091774.md) — half the skills removed, with eval passes before and after (X post with a chart)
+- [raw/vela_gao-2137288928940236959.md](../raw/vela_gao-2137288928940236959.md) — which of 73 failure modes a smarter model would fix (X article)
 
 ## Related
 
@@ -259,4 +269,4 @@ Replies set limits on portability. Ilia Pomirchi says "Half of any harness is wo
 - Is a two-month burn-down cycle (Yegge) typical, or a product of running 50 agents on one codebase? No other source reports a rebuild cadence.
 - Does append-only memory help (cos-kit) or hurt (Yegge)? The distinction drawn here (queried versus loaded into context) is an inference from the two descriptions, not something either source tested.
 - If training does not reward maintainability (Horthy), which entropy controls stay necessary as models improve, and which will models absorb?
-- How should a team decide which parts of its harness to delete after a model release? Four approaches are described (baconner's per-skill benchmarks, Xudong's one-at-a-time removal, Anthropic's prompt audit, Tw93's split between defaults and constraints). None reports how often a deleted rule had to come back. The closest are two single cases. In a reply to Tw93, one task in four got worse after about half the rules were deleted [Source: raw/HiTw93-2136827637171732903.md]. Hwee-Boon Yar lost a rule the day after cutting 118 lines, although an audit by the agent had come first [Source: raw/hboon-2136446863888801935.md]. A Google paper suggests that a log of why each edit was made helps an automated optimizer choose, on benchmarks [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg].
+- How should a team decide which parts of its harness to delete after a model release? Four approaches are described (baconner's per-skill benchmarks, Xudong's one-at-a-time removal, Anthropic's prompt audit, Tw93's split between defaults and constraints). None reports how often a deleted rule had to come back. The closest are three single cases. In a reply to Tw93, one task in four got worse after about half the rules were deleted [Source: raw/HiTw93-2136827637171732903.md]. Hwee-Boon Yar lost a rule the day after cutting 118 lines, although an audit by the agent had come first [Source: raw/hboon-2136446863888801935.md]. Reza Rezvani, in a test copy, chose to put back one of 652 lines. The test scores had not shown the problem, but the search log had [Source: raw/nginitycloud-2137740950126403889.md]. A Google paper suggests that a log of why each edit was made helps an automated optimizer choose, on benchmarks [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg].

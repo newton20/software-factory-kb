@@ -45,9 +45,13 @@ sources:
   - raw/bcherny-2135821781680509089.md
   - raw/noahevans-2135839857742139567.md
   - raw/news-ycombinator-com-item-51028083.md
-source_count: 42
+  - raw/JakeMRuth-2137226501023998063.md
+  - raw/poteto-2137749795133354178.md
+  - raw/hexudong08-2138545081485590529.md
+  - raw/BHolmesDev-2138680056377401591.md
+source_count: 46
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Factory Reference Architecture
@@ -134,6 +138,8 @@ How much should a coordinator decide for itself? Zach Lloyd, CEO of Warp (a vend
 
 These are opinions from practitioners and vendors, not results.
 
+Another option is to have no coordinator that runs all the time. Jake Ruth, an engineer at PostHog, designed "5 loops that operate in isolation of each other" [Source: raw/JakeMRuth-2137226501023998063.md]: Ruth's own pull requests, reviews for others, new work, release checks and improvement. A tick every minute starts whatever is due [Source: raw/JakeMRuth-2137226501023998063.md; image 2137226501023998063_0.jpg]. It also queues work, for example when ten reviews arrive and there are four machines [Source: raw/JakeMRuth-2137226501023998063.md]. State is plain files that the loops write and one screen draws. Agents may read GitHub at any time, but writes go through "one door" [Source: raw/JakeMRuth-2137226501023998063.md; image 2137226501023998063_0.jpg]. The coordinator is "just an ad-hoc agent" that Ruth starts to ask about status or to change something. In a reply, Ruth says that orchestration agents are hard to keep free of "context rot" over time [Source: raw/JakeMRuth-2137226501023998063.md]. The diagram marks one loop as in real use and one as partly so [Source: raw/JakeMRuth-2137226501023998063.md; image 2137226501023998063_0.jpg].
+
 ## Work representation and WIP limits
 
 The factory needs a structure that agents can read and update at agent speed. Options in the sources: a kanban board (Mastra calls its factory "a configurable agentic kanban board that's @-taggable in Slack" [Source: raw/news-ycombinator-com-item-50548660.md]), Yegge's beads, "an agent speed task tracker that turns into a knowledge graph" [Source: raw/youtube-SRhXgeNluIk.md], a task DAG (Canvas keeps "deterministic execution, signed contracts, DAG or WIP=1" as fixed [Source: raw/github-com-svg153-canvas-software-factory-issue-470.md]; lispm uses a lease-backed task DAG [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]), and task inboxes whose claims carry leases and fences so two agents never own one task [Source: raw/github-com-clickhouse-loom-issue-3498.md]. Yegge's warning is that work behaves like a fluid that "gets stalled up in pools", so routing and stall detection matter as much as the board [Source: raw/youtube-SRhXgeNluIk.md].
@@ -173,7 +179,9 @@ Two Anthropic posts describe what broke as the number of changes grew. Both are 
 
 > CONTRADICTION: The Claude Code team relies on a merge queue that re-runs every check against main with the change applied [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. Anthropic's source control team says "A proper merge queue, for example, doesn't make much sense at agent scale", because hundreds or thousands of changes can merge while tests run. It tests after the merge and before the deploy instead. What it gave up on is the global lock, because the same post still mentions a merge queue of its own [Source: raw/anthropic-com-research-redesigning-source-control.md]. The two posts describe different repositories: as of October, Claude Code lived in its own, separate from the monorepo [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
 
-**Compiler analysis.** Most teams are far below both. An ordinary merge queue is the right default, and no source here says at what rate it stops working. Copying the monorepo's design early would add work without solving a problem you have. One idea does carry over at any size: run only the tests that a change can affect, and keep that choice in code, not in a model.
+Lauren Tan's newer project gives a smaller example of a single queue, from outside Anthropic. One queue is the "Sole writer" to main. It takes batches of at most three, and changes to the core go alone [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_0.jpg]. Each batch is tested at its exact commit on Linux, macOS and Windows, and a failing batch is split until the bad commit is found [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_4.jpg]. In one week it landed 4,654 commits, with 1,058 on the busiest day and 188 in the busiest hour [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_1.png]. The figures are Tan's own.
+
+**Compiler analysis.** Most teams are far below both of Anthropic's repositories. An ordinary merge queue is the right default, and no source here says at what rate it stops working. Copying the monorepo's design early would add work without solving a problem you have. One idea does carry over at any size: run only the tests that a change can affect, and keep that choice in code, not in a model.
 
 ## Observability
 
@@ -190,6 +198,30 @@ Iusztin's design rule cuts across the debate: keep granular commands (plan, impl
 Boris Cherny, who created Claude Code, moved nearly all work to the cloud about six months ago. The reasons were practical: a laptop that had to stay open, old worktrees to clean up, and crashes from too many type checks at once [Source: raw/bcherny-2135821781680509089.md]. Anthropic sells the cloud service, and Cherny notes that many colleagues still prefer the command line [Source: raw/bcherny-2135821781680509089.md].
 
 Orca offers four choices for where work runs: the desktop, a host over SSH, an always-on server, or a fresh cloud machine per workspace [Source: raw/orca-dev-docs-ways-to-run.md]. Its CEO links several machines and has a bot send work to the least busy one [Source: raw/youtube-cNn7L4-tmKs.md]. The Orca pages held here describe naming a machine or matching one that has the project ready, not placement by free memory. They also warn that without a memory cap "one runaway job can push the whole server into the kernel's out-of-memory killer" [Source: raw/orca-dev-docs-remote-servers.md]. Noah Evans built that kind of placement for four machines of their own. The app checks which one has the repository, the right operating system and free memory, processor time and disk space, and also which account has usage left [Source: raw/noahevans-2135839857742139567.md]. See [Persistent Bot Workspaces: Orca and What to Copy](persistent-bot-workspaces-orca.md).
+
+Whatever starts the work has to stay awake. Ruth's tick runs on a laptop, and the diagram is frank about the result: "Mac asleep or Herdr closed: nothing runs. That cost 21 hours this weekend" [Source: raw/JakeMRuth-2137226501023998063.md; image 2137226501023998063_0.jpg]. Ruth expects to move it to a cloud at some point [Source: raw/JakeMRuth-2137226501023998063.md]. Xudong closed a terminal and lost six background subagents that were running inside it. An agent that runs in a separate server process survives a closed window, but not a reboot [Source: raw/hexudong08-2138545081485590529.md].
+
+## The factory as files
+
+Warp, a vendor, has an open-source format for this, the Open Factory Spec (MIT license). It describes a whole factory in Markdown and YAML files, which Ben Holmes of Warp compares to "Terraform for agents" [Source: raw/BHolmesDev-2138680056377401591.md]. **Compiler analysis.** The list of parts is a useful checklist even without the product:
+
+| File or folder | What it holds |
+|---|---|
+| `factory.yaml` | Repositories, secrets, tool servers, and links to chat and task boards |
+| Blueprint (inside `factory.yaml`) | Stages of work, rules for moving between them, and gates that wait for a person |
+| `workers/` | A coordinator (the foreman) and specialists, each with its own sandbox and model |
+| `automations/` and `webhooks/` | What starts a run: a GitHub event, a schedule or an outside service |
+| `runners/` | Operating system, machine size and image |
+| `skills/` | Instructions, for all workers or for one |
+| `scorers/` and `benchmarks/` | How finished work is graded, and past tasks to replay when the setup changes |
+
+The moves between stages are "natural-language rules", and agents follow them "using their own judgment" [Source: raw/BHolmesDev-2138680056377401591.md]. In a reply, rae1101x would push back on that, and wants such moves in code that the agent cannot talk its way past [Source: raw/BHolmesDev-2138680056377401591.md]. Gates are different: the format says that work pauses there for a person. **Compiler analysis.** A step that must not be skipped therefore needs a gate, a check in code or a permission.
+
+Replies add three cautions [Source: raw/BHolmesDev-2138680056377401591.md]:
+
+- **Pin what you tested.** imhendrya would run the test suite against the exact commit and model of the factory file, "like a lockfile", because the factory file and its tests drift apart.
+- **Watch for widened access.** AlgoAnkit warns that a one-line edit that lets an agent touch more "reads as a config diff in review, not a permissions change, and it ships".
+- **Ask whether it repeats.** genoneai says that the format "only pays off if the same file and model version give the same run".
 
 ## Components mapped to implementations
 
@@ -260,6 +292,10 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - [raw/bcherny-2135821781680509089.md](../raw/bcherny-2135821781680509089.md) — Boris Cherny's reasons for working in the cloud (vendor employee)
 - [raw/news-ycombinator-com-item-51028083.md](../raw/news-ycombinator-com-item-51028083.md) — how containers and microVMs differ; several commenters promote their own sandbox tools (HN thread)
 - [raw/noahevans-2135839857742139567.md](../raw/noahevans-2135839857742139567.md) — placing agent jobs by free resources and account limits (X post)
+- [raw/JakeMRuth-2137226501023998063.md](../raw/JakeMRuth-2137226501023998063.md) — five independent loops started by a clock, with state in plain files (X post with a diagram)
+- [raw/poteto-2137749795133354178.md](../raw/poteto-2137749795133354178.md) — slides on one merge queue for a week of 4,654 commits (X post with images)
+- [raw/hexudong08-2138545081485590529.md](../raw/hexudong08-2138545081485590529.md) — six subagents lost with a closed terminal (X article)
+- [raw/BHolmesDev-2138680056377401591.md](../raw/BHolmesDev-2138680056377401591.md) — the Open Factory Spec, a file format for a whole factory, with objections in replies (X article by a vendor employee)
 
 ## Related
 
@@ -282,4 +318,4 @@ Sources that report outcomes agree on sequencing: build gates before the fleet. 
 - No source gives a measured comparison of WIP limits (1, 3, 4, unlimited) on throughput or rework; the evidence is anecdote and vendor practice.
 - Is the coordinator best as an agent (Warp foreman, chief of staff) or as deterministic code (a DAG executor like Canvas, a Python orchestrator)? Sources do both and none compares them.
 - How should the append-only log be pruned or summarized so it does not become Yegge's "garbage dump" while still allowing replay?
-- At what merge rate does a merge queue stop working? Anthropic's source control team could not reproduce a queue with a global lock at its volume, more than 30,000 merges a day [Source: raw/anthropic-com-research-redesigning-source-control.md]. It gives no threshold, and Firecrawl's warning has no numbers.
+- At what merge rate does a merge queue stop working? Anthropic's source control team could not reproduce a queue with a global lock at its volume, more than 30,000 merges a day [Source: raw/anthropic-com-research-redesigning-source-control.md]. It gives no threshold, and Firecrawl's warning has no numbers. **Compiler analysis.** Tan reports one queue that landed 1,058 commits in a day, in batches [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_1.png], so that design still worked at that rate.

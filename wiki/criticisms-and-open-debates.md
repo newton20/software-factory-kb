@@ -51,9 +51,14 @@ sources:
   - raw/anthropic-com-research-redesigning-source-control.md
   - raw/claude-dev-blog-solving-code-review-at-anthropic.md
   - raw/JiachengSang-2135593889017057714.md
-source_count: 48
+  - raw/kuanyu-2137904469585400292.md
+  - raw/news-ycombinator-com-item-51080911.md
+  - raw/reercetin-2138417352601469018.md
+  - raw/JakeMRuth-2137226501023998063.md
+  - raw/JakeMRuth-2138697964323319870.md
+source_count: 53
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Criticisms and Open Debates
@@ -94,11 +99,20 @@ Two December reports lend the skeptics some support: one is a small benchmark, t
 
 A wider benchmark study supports part of the "harness work" view. On 20 benchmarks outside coding, purpose-built agents significantly beat a general coding agent, Codex, on only 3 when each pair used the same backbone (main) model. One of the winning specialists also handed work to a smaller model. Codex was significantly better on 5, and the other 12 showed no significant difference. But in two sets of cases that Codex had missed, adding specialized tools or data (in one set) or workflow steps (in the other) recovered more than running Codex again did [Source: raw/JiachengSang-2135593889017057714.md]. The figures are in [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md).
 
+December added four more points for the skeptics, none of them a controlled study of a factory:
+
+- **A swarm rebuilt the demo and not the product.** Kuan Yu gave 43 agents the written notes from a finished invoice-matching project, without its code. They rebuilt 30 of 33 product claims on sample invoices in six hours, "And they rebuilt 0% of what a customer actually pays for" [Source: raw/kuanyu-2137904469585400292.md].
+- **The output is rarely shown.** On Hacker News, embedding-shape says that most of the time people share how a factory is built, "but never any outputs", and that the few results shown look "utterly broken" [Source: raw/news-ycombinator-com-item-51080911.md].
+- **Manual tests remain.** coder-pm, who is building a Docker sandbox for Claude Code, has 6,081 tests and 4,386 planted bugs, and still tests by hand before every release [Source: raw/news-ycombinator-com-item-51080911.md].
+- **Popular skills often did not help.** In RELAI's evaluation of six skills, 18 of 24 pairings with an agent setup gave fewer fixes ready to merge than no skill. The report calls the differences not statistically established [Source: raw/reercetin-2138417352601469018.md]. RELAI sells evaluation tools.
+
 ## Is "software factory" even a thing?
 
 PostHog's newsletter (a vendor publication) says that since it is "just a metaphor, there's no actual criteria for what counts", and proposes a spectrum by how much code agents write and how closely humans review it [Source: raw/newsletter-posthog-com-p-software-factories.md]. Lauren Tan regrets an earlier remark that the term was a weasel word ("a bit too harsh"; the X post itself called it "a meaningless weasel word" [Source: raw/poteto-2130046873268334977.md]) but still finds it "very ambiguous": "I'm against the term", not the concept. Her hot take is that "a factory is just an automation", and the order matters: "you don't want to just automate a loop that produces slop", or you get "a thousand pull requests that are all crap" [Source: raw/youtube-7_kbBlaCQ9k.md]. Linear CEO Karri Saarinen likewise says factories "are just automations" of specific work (bug fixing, removing stale feature flags) and objects to talk of a "mystical black box" where enough tokens produce amazing software [Source: raw/youtube-EbZHAgYglbw.md]. HN commenters call it "a buzzword for 'thought leaders'" and compare it to calling a doctor's practice a "healthcare factory" [Source: raw/news-ycombinator-com-item-50859956.md]. Kumar reports that 16 of 33 main-stage talks at one summit used the word [Source: raw/tej-as-blog-ai-software-factories-were-a-mistake.md]. See [what-is-a-software-factory.md](what-is-a-software-factory.md).
 
 Tan also objects to the structure, not only the word. On December 6, a day before the "weasel word" post, she wrote that "centralized software factories are planned economies" and advised to "bet on individual excellence instead". She explained in a reply that she means factories where a CTO or VP "decides how work gets done": "engineers should define core infra, not management" [Source: raw/poteto-2129382835240710394.md].
+
+Two newer voices object to the name. Jake Ruth, an engineer at PostHog, calls the aim of a fully automated factory "just a trap" [Source: raw/JakeMRuth-2137226501023998063.md]. Ruth says the name makes people think that it "just does everything", and prefers "My engineering cockpit" [Source: raw/JakeMRuth-2138697964323319870.md]. On Hacker News, mandeepj says of one published personal factory: "It's a glorified CI/CD pipeline" [Source: raw/news-ycombinator-com-item-51080911.md].
 
 Five days later she posted "introducing software factories as code" with a QR code [Source: raw/poteto-2131281895103385616.md]. The code opens a diagram that is a joke about over-built factories, and it works as a list of warning signs [Source: raw/poteto-2131281895103385616-parody-diagram.md]:
 
@@ -219,6 +233,11 @@ Not everyone is skeptical of safety controls either: one speaker in Florian Buet
 - [raw/anthropic-com-research-redesigning-source-control.md](../raw/anthropic-com-research-redesigning-source-control.md) — where adversarial review went wrong at Anthropic (vendor)
 - [raw/claude-dev-blog-solving-code-review-at-anthropic.md](../raw/claude-dev-blog-solving-code-review-at-anthropic.md) — a review loop that ran more than fifty rounds (vendor)
 - [raw/JiachengSang-2135593889017057714.md](../raw/JiachengSang-2135593889017057714.md) — purpose-built agents against a general coding agent (thread by one of the paper's authors)
+- [raw/kuanyu-2137904469585400292.md](../raw/kuanyu-2137904469585400292.md) — two months of failed agent builds, and a 43-agent rebuild that missed what customers pay for (X article)
+- [raw/news-ycombinator-com-item-51080911.md](../raw/news-ycombinator-com-item-51080911.md) — commenters on "My Little Software Factory": show the output, and manual tests that remain (HN thread; the article is not held)
+- [raw/reercetin-2138417352601469018.md](../raw/reercetin-2138417352601469018.md) — second-hand report of a vendor's test of six popular skills (X post)
+- [raw/JakeMRuth-2137226501023998063.md](../raw/JakeMRuth-2137226501023998063.md) — full automation as a trap (X post)
+- [raw/JakeMRuth-2138697964323319870.md](../raw/JakeMRuth-2138697964323319870.md) — why the name misleads (X post)
 
 ## Related
 

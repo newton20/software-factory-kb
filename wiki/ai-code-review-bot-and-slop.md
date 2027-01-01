@@ -33,9 +33,19 @@ sources:
   - raw/youtube-hk0wDHSJ8nA.md
   - raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md
   - raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md
-source_count: 30
+  - raw/andyasprou-2137651080490029127.md
+  - raw/KausthubhOS-2137257815341154416.md
+  - raw/rentierdigital-2138271073997095385.md
+  - raw/8eightballz8-2137230564193341839.md
+  - raw/hexudong08-2138545081485590529.md
+  - raw/poteto-2137749795133354178.md
+  - raw/vela_gao-2137288928940236959.md
+  - raw/BHolmesDev-2138680056377401591.md
+  - raw/jvcktebvy-2137942917784191117.md
+  - raw/reercetin-2138417352601469018.md
+source_count: 40
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Building an AI Code Review Bot and Reducing AI Slop
@@ -78,6 +88,12 @@ A cleanup can also be one large audit. In a set of prompts that Jacky Chou poste
 
 **Compiler analysis.** Together these are three jobs for an anti-slop bot: find repeated mistakes and turn them into checks, clean up on a schedule, and read old code for bugs.
 
+**Test a new check on old pull requests before it can block anything.** Polaris, which sells a shared workspace for coding agents, had an agent read 547 overlapping records of Polaris's own bugs, fixes, reverts and incidents and draft checks from them [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_0.jpg]. The first draft had 22. A second agent had the draft replayed on the last 100 merged pull requests. Five broad rules blocked 13 good ones and caught no bug. Polaris deleted those five, put nine others off and kept eight. The eight blocked none of the 100, but they caught nothing there either [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_2.jpg]. Hours after they merged, two valid database migrations still tripped one of them and needed reviewed exemptions [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_3.jpg]. [The Outer Loop](outer-loop-improving-the-factory.md) has the full result.
+
+**Checks can target agent habits directly.** By kausthubh's account, the t3code repository has 40 custom lint rules, many of them for things that agents tend to do. They ban sleeps and polling in tests, comments of more than four lines, and sparkle icons ("says 'AI', not what the control does"). The CI (continuous integration) run also fails a pull request that makes the agent's own prompts and tool lists larger, measured in bytes [Source: raw/KausthubhOS-2137257815341154416.md]. The post names a few of the rules and gives no results.
+
+**Old warnings can wait, with one gap.** ESLint can record the warnings a codebase already has and fail only when the count for a rule in a file goes up. Phil of Rentier Digital points out the gap: an agent can fix one old warning and add a new one under the same rule in the same file, and "The count stays flat" [Source: raw/rentierdigital-2138271073997095385.md]. Phil still reads the changes. Phil also has an agent pick an old warning and prove what could go wrong for a customer, which turned a dull type warning into a fault in how results were matched to categories. The fault showed up with a fake API. Phil has no evidence that the live one ever sent such a response [Source: raw/rentierdigital-2138271073997095385.md].
+
 [Agent Readiness](agent-readiness-preparing-the-codebase.md) has more examples of prose rules turned into checks.
 
 ## What to look for: a slop checklist
@@ -107,7 +123,7 @@ The prompts above look at how the code is written. A second kind of slop is code
 
 **Compiler analysis.** A review bot can ask three questions about each change. Does every part of the diff serve the request? What would happen if this fallback did not exist? What real mistake would make this test fail? The bot itself can cause this slop. A finding about a rare failure should say how likely it is and what it would cost, so that the author may answer "accept the risk" and not add code [Source: raw/news-ycombinator-com-item-51030851.md].
 
-A related kind of slop is a choice that the agent made without saying so. One remedy is to have the agent list those choices [Source: raw/trq212-2136923689232855137.md]; [Human Attention and Approval Gates](human-attention-and-approval-gates.md) covers it.
+A related kind of slop is a choice that the agent made without saying so. One remedy is to have the agent list those choices [Source: raw/trq212-2136923689232855137.md]; In one small test the lists changed the designs that came back, but they missed a choice that all 16 pages shared [Source: raw/8eightballz8-2137230564193341839.md]. [Human Attention and Approval Gates](human-attention-and-approval-gates.md) covers both.
 
 ## How the review runs
 
@@ -129,6 +145,12 @@ PR opened or updated
 **Two reviewers with different jobs.** Cursor's `thermos` runs a correctness and security review and a code quality review in parallel, then removes duplicates and gives more weight to findings both reviewers made [Source: raw/github-com-cursor-plugins-thermos.md].
 
 **Proof before a comment.** In pstack's `interrogate`, adversaries try to break the change, and "A finding survives only when a run proves it": a failing test, a script or command output. The reviewer reruns each command, drops what does not reproduce, and reports how many findings each adversary lost and why. "No findings is a valid result" [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. AccuMate gets a similar effect with a second agent that tries to disprove each finding, so that only confirmed ones reach a person [Source: raw/dev-to-hybridtechie-keeping-code-clean-at-ai-speed-3ikf.md].
+
+**Ask for a failing test.** This is the same rule in a form that a small script can run. Xudong had Claude Code build one small library six times. All six versions passed the same 83 hidden checks, and five still had a bug. Inputs that break them came mostly from fresh reviews. Xudong writes: "The most useful line in my review prompt asks for a failing test instead of an opinion. If the reviewer can't make the code fail, there's nothing to argue about." For the three versions that got a full review, review and fixes averaged $0.29 each, against $0.25 for writing [Source: raw/hexudong08-2138545081485590529.md]. Three limits come from the same article [Source: raw/hexudong08-2138545081485590529.md]:
+
+- **A clean review is not proof.** One version kept a rounding bug through two reviewers and a later third run.
+- **It needs a written spec.** Without one, "The reviewer would be comparing the code with its own taste."
+- **The sample is small.** It was one task, one model and three runs per setup.
 
 **Look beyond the diff.** `blast-radius` asks for the one fact that makes a change safe and then for proof of it. Its evidence scale runs from "You said so. Worthless on its own." through a file and line, a walk through the failure, and a script that ran, to "You reproduced it in the running app." A fact that could not be proved is marked unproven [Source: raw/github-com-cursor-plugins-pstack-review-skills.md].
 
@@ -175,6 +197,8 @@ The team still finds several full rounds worthwhile on a risky change, "but not 
 
 **Compiler analysis.** The table shows fewer rounds, not better reviews. Looking only at the new diff lowers these numbers even if more bugs slip through. The team says it tracks rounds "alongside recall" but gives no recall figure for this change. The 59% also points at the first pass, which left bugs for later rounds to find. Once later rounds read only the new diff, that signal disappears, whether or not bugs were missed. To keep it, run one more full review in private on a sample of finished changes, and count the true findings on code that has not changed since round one. Count bugs older than the pull request separately.
 
+Lauren Tan's slides on a newer project set a tighter limit. Its code review skill allows "1 to 2 rounds max" [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_6.png], and the advice to others is to "Block only on live repros" [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_8.jpg]. Each task gets two builders and two reviewers, four independent models in all, and no model reviews its own work. The slides call both pairs "blinded" without saying what is hidden from whom [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_4.jpg].
+
 ## Keep the noise down
 
 A bot that comments too much gets ignored. Cursor's prompt says so directly: if minor issues are reported as high priority, "devs will lose trust in you and stop listening to you over time" [Source: raw/github-com-cursor-plugins-thermos.md]. Its rules [Source: raw/github-com-cursor-plugins-thermos.md]:
@@ -186,6 +210,8 @@ A bot that comments too much gets ignored. Cursor's prompt says so directly: if 
 - "Prefer a smaller number of high-conviction comments over a long list of cosmetic notes."
 
 Filtering by the model's own confidence is a weak tool. At Faire, the strictest confidence gate discarded 65% of comments and moved the acceptance rate by 3%; better context, targeting and model-graded gates brought acceptance to 73%. These are Faire's own figures for its internal reviewer, repeated in a vendor's blog post [Source: raw/firecrawl-dev-blog-ai-software-factory.md].
+
+Vela Gao makes a related point after sorting about 300 pull requests of agent bug fixes into 73 failure modes. One is a prompt that asks for one thing while the code around it needs another, such as code that turns a model's score into a decision with a threshold. Gao's fix for that case is to "Ask the model for the decision directly, with evidence" [Source: raw/vela_gao-2137288928940236959.md].
 
 > CONTRADICTION: `interrogate` tells reviewers to leave out "style, naming, structure, and risks that need a future change to matter" [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. Cursor's code quality review exists to report structure and treats some structural problems as presumptive blockers [Source: raw/github-com-cursor-plugins-thermos.md].
 
@@ -202,6 +228,8 @@ An LLM Council, in Andrej Karpathy's version, has three stages: each model answe
 **Compiler analysis.** A chairman that merges opinions suits a design question. For bugs, proof decides.
 
 The Claude Code team would tune one reviewer before adding another: "Adding a second, more expensive, reviewer on top of the primary one is often a worse approach than tuning the primary" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. That is a claim about where to spend effort, not that a second reviewer finds nothing. Others see value in a different reviewer, for different reasons. The CEO of JetBrains, a vendor, says that review across harnesses finds many more serious issues [Source: raw/youtube-hk0wDHSJ8nA.md]. A developer on Reddit says that a different model caught subtle bugs much faster than asking the original session whether it was sure [Source: raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md]. The reasoning behind `interrogate` is that different reviewers find different failures [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. None of these sources gives figures; the Open Questions below mention one test that is known here only by its title. Anthropic does run a separate security review, and several agents inside its main one [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
+
+Copies of one model can also share a mistake. Four of Xudong's six versions, all written by the same model, had the same bug. When every candidate has it, a judge that picks the best one does not remove it [Source: raw/hexudong08-2138545081485590529.md].
 
 Developers who pair two models do not agree on which should write. These are personal habits from one Hacker News thread, mostly about Gemini 4 Neon and Opus 5.5 [Source: raw/news-ycombinator-com-item-51030851.md]:
 
@@ -230,6 +258,10 @@ Councils cost several times more, and at least one heavy user has cut back. Orca
 
 Commenters on Hacker News complained that Anthropic does not explain why this happens [Source: raw/news-ycombinator-com-item-51000342.md].
 
+**Say which findings block.** In a reply to Ben Holmes of Warp, JsonSquared describes a reviewer agent that "saw a fault, named it and still let it pass". The next three stopped the release for the same kind of fault. "Nothing I'd written said which I wanted" [Source: raw/BHolmesDev-2138680056377401591.md]. JsonSquared also asks whether anyone runs a scorer twice on the same work "to see if it agrees with itself" [Source: raw/BHolmesDev-2138680056377401591.md]. **Compiler analysis.** Write down which kinds of finding stop a merge, and try that repeat run on your own reviewer.
+
+**Keep the bot's rules out of its own reach.** Two replies in the same thread warn about agents that can edit their own setup. glazecl would keep "a small independent acceptance suite outside the factory". Aurqon, speaking for a product of that name, would keep "security access and the merge gate" out of the files that agents may change [Source: raw/BHolmesDev-2138680056377401591.md].
+
 ## Test the reviewer before trusting it
 
 Use your own history as the test set. Anthropic built its review eval from a year of incidents, reverts and follow-up fixes and avoided past review comments, which it found subjective [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Its `/eval-builder` tool finds pull requests that introduced a bug you later fixed and shows which ones the reviewer catches [Source: raw/ClaudeDevs-2132635379463537078.md]. Block access to later git history during the test: Uber caught a model reading the solution commit [Source: raw/UberEng-2133247173173408237.md].
@@ -244,11 +276,22 @@ A replay also shows when a better model changes the answer. Boris Cherny shipped
 
 pstack's eval playbook adds the experiment rules: fix the pass threshold before running, compare against an unchanged control, run at least two trials when chance could flip the result, grade with deterministic checks first, and read every output yourself [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. Repeat trials matter because AI judges reportedly change their verdict on 7% to 17% of identical reruns (sponsored content, no study cited) [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md].
 
+Two builders who run their own evals add warnings about the test itself:
+
+- **Keep a control case.** A prompt fix for one rule can change what the model does in a nearby situation. Gao adds a case for that neighbor and keeps some cases unseen. Without them, the change "may only be overfitting the cases you tested" [Source: raw/vela_gao-2137288928940236959.md].
+- **Swap the order.** When a judge compares two outputs, their position matters. In one of Gao's evals the judge favored the first output. In another it favored the second, 61% of the time. Gao's advice is to run both orders [Source: raw/vela_gao-2137288928940236959.md].
+- **Check the answer key and the grader.** Gao lists judges whose "right answer" is wrong [Source: raw/vela_gao-2137288928940236959.md]. Jvck's first grader flagged 95 uses of retired names, and a check by hand found that none was in production code [Source: raw/jvcktebvy-2137942917784191117.md].
+- **Use cases that can fail.** Three of Jvck's four models passed every hidden test in every setup, so the results could not show which setup gave more correct code. Jvck's new rule is "if a baseline passes 100%, stop and redesign the task before comparing approaches" [Source: raw/jvcktebvy-2137942917784191117.md].
+
+Treat a review skill that someone else wrote as a change to test, too. In one vendor's evaluation of six popular coding skills on 15 bug fixes, 18 of the 24 pairings of skill and agent setup produced fewer fixes that were ready to merge than the agent alone. The differences were not statistically established [Source: raw/reercetin-2138417352601469018.md]. See [Agent Readiness](agent-readiness-preparing-the-codebase.md).
+
 **Compiler analysis.** Track at least these: past bugs caught, false alarms on clean changes, the share of comments that led to a code change, findings turned into permanent checks, and bugs that escaped. Anthropic says it measures the first, a narrower form of the second (findings on clean changes that would have led to a harmful edit), and how people respond to each comment, including whether they fixed it. It also tracks revert and incident rates [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. For the reviewer itself, the Anthropic posts cited on this page give a catch rate, close to 80% of the real incidents in its own eval by the end of September, but no noise figure. The post with the 80% says that Code Review was optimized on that data set. It does not say whether the figure comes from cases kept out of the tuning, so it may overstate the catch rate on new bugs [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. The November post says that a fixed test set is kept apart, but gives no score for it [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. The October post links to a launch announcement that is not held here, so check that for one [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
 
 ## What Tan's numbers do and do not show
 
 Tan reports that her team shipped about 11,000 pull requests in a month, with about 227 contributors in October and about 0.5% of pull requests reverted. She also says that about 70% of her tokens go to verification, a figure she takes from another engineer and says matches her own use [Source: raw/DunNewtonLiu-2123662682910015582.md]. These are her own figures, known here only through a recap by @DunNewtonLiu. A reply gives the main caveat: "A bad PR can survive without a revert" [Source: raw/DunNewtonLiu-2123662682910015582.md]. It took her about six months to reach that level of trust, and she thinks others can get there faster [Source: raw/DunNewtonLiu-2123662682910015582.md]. **Compiler analysis.** An older codebase may start further back.
+
+A second set of numbers came in late December, for a newer project that is not released yet [Source: raw/poteto-2137749795133354178.md]. In seven days it landed 4,654 commits with one revert [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_1.png]. The merge queue stopped 227 defects before they reached main, and 69% of commits carried tests [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_2.jpg]. It used 67,223 cloud agents [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_3.jpg]. The project uses no pull requests, and it rewrote its repository during that week [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_1.png]. The slides count 952 bug and security fixes [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_2.jpg], but do not say how many of those repaired code that had already landed. The caveat above applies here as well: a bad change can survive without a revert.
 
 The skills install in Cursor and in Claude Code, where steps that need a Cursor-only feature are skipped [Source: raw/github-com-cursor-plugins-pstack.md]. Tan expects them to fade. She calls pstack "a disappearing plugin", "a temporary patch until the models naturally do these things" [Source: raw/poteto-2129382835240710394.md].
 
@@ -286,6 +329,16 @@ The skills install in Cursor and in Claude Code, where steps that need a Cursor-
 - [raw/youtube-hk0wDHSJ8nA.md](../raw/youtube-hk0wDHSJ8nA.md) — JetBrains' CEO on review across harnesses (vendor; transcript)
 - [raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md](../raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md) — the title of a related post on Codex as a second reviewer; the post itself is not held (forum)
 - [raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md](../raw/reddit-com-r-chatgptcoding-comments-1ydo4qs-what-actually-kept-an-aiass.md) — a developer's experience of review by a different model (forum)
+- [raw/andyasprou-2137651080490029127.md](../raw/andyasprou-2137651080490029127.md) — 547 past bug records turned into checks, then replayed on 100 merged pull requests (X post with four pages; vendor)
+- [raw/KausthubhOS-2137257815341154416.md](../raw/KausthubhOS-2137257815341154416.md) — lint rules for agent habits and a size limit on agent context in the t3code repository (X post)
+- [raw/rentierdigital-2138271073997095385.md](../raw/rentierdigital-2138271073997095385.md) — using old lint warnings to find real faults, and a gap in frozen warning counts (X article)
+- [raw/8eightballz8-2137230564193341839.md](../raw/8eightballz8-2137230564193341839.md) — 16 runs of one prompt with and without a list of the agent's own choices (X post)
+- [raw/hexudong08-2138545081485590529.md](../raw/hexudong08-2138545081485590529.md) — one library built six ways, fresh reviewers, failing tests and costs (X article)
+- [raw/poteto-2137749795133354178.md](../raw/poteto-2137749795133354178.md) — slides on review rules and a week of numbers for an unreleased project (X post with images)
+- [raw/vela_gao-2137288928940236959.md](../raw/vela_gao-2137288928940236959.md) — 73 failure modes from about 300 pull requests, including judge and prompt-test mistakes (X article)
+- [raw/BHolmesDev-2138680056377401591.md](../raw/BHolmesDev-2138680056377401591.md) — replies on reviewers that pass faults and agents that edit their own checks (X article by a vendor employee)
+- [raw/jvcktebvy-2137942917784191117.md](../raw/jvcktebvy-2137942917784191117.md) — how a benchmark for agent rules failed twice (X article)
+- [raw/reercetin-2138417352601469018.md](../raw/reercetin-2138417352601469018.md) — second-hand report of a vendor's test of six popular skills (X post)
 
 ## Related
 
@@ -303,7 +356,7 @@ The skills install in Cursor and in Claude Code, where steps that need a Cursor-
 
 ## Open Questions
 
-- Do proof-only reviews miss important bugs that are hard to reproduce, such as races? No source measures what the drop rule loses.
+- Do proof-only reviews miss important bugs that are hard to reproduce, such as races? No source measures what the drop rule loses. In Xudong's small test, a rounding bug that one input reproduces still got past three reviews [Source: raw/hexudong08-2138545081485590529.md]. Tan advises others to block only on live reproductions [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_8.jpg]. Tan's newer project reports one revert in 4,654 commits [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_1.png], but not how many defects were found later.
 - How often do two reviewers with different jobs find the same defect? `thermos` weights overlap, but gives no data on whether overlap predicts a real bug.
 - Does a second model from another vendor add recall on ordinary business code in late 2026? The sources held here give opinions and no full test. Orca's CEO estimates that a council of several models got one step right about 90% of the time against 80% for one model, which is not a measure of review recall [Source: raw/youtube-cNn7L4-tmKs.md]. The CEO of JetBrains, a vendor, says that review across different harnesses finds many more serious issues, without a figure [Source: raw/youtube-hk0wDHSJ8nA.md]. A Reddit post known here only by its title reports a test on 25 pull requests: Codex added nothing to Claude Code's review, and the reverse doubled recall [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. On Hacker News, klodolph keeps Opus as a reviewer of Neon's code because it found correctness issues often enough, but gives no count. utmb748 did the same, and it found nothing important [Source: raw/news-ycombinator-com-item-51030851.md].
 - How far does Tan's approach transfer to a large older codebase with several languages? Her examples come from two desktop apps, and her fixes from the newer one.

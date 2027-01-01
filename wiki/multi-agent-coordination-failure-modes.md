@@ -29,9 +29,11 @@ sources:
   - raw/singularityhack-2135062453369127254.md
   - raw/news-ycombinator-com-item-51019266.md
   - raw/news-ycombinator-com-item-51032133.md
-source_count: 26
+  - raw/jvcktebvy-2137942917784191117.md
+  - raw/vela_gao-2137288928940236959.md
+source_count: 28
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Multi-Agent Coordination Failure Modes
@@ -72,11 +74,15 @@ Brief drift is the same failure inside one coordinator. In the 1,070-run project
 
 Orca's orchestration rules (vendor documentation) write several of these lessons into a protocol. A worker reports completion exactly once, with the IDs of both the task and the attempt, so a late report cannot close the wrong job. "Failed" means that the worker could not finish, not that it found problems. A coordinator may not treat a quiet worker as a dead one: "Silence, a timeout, or `unverifiable` liveness supplies no proof of exit" [Source: raw/orca-dev-docs-cli-orchestration.md].
 
+The software around the agents can make the same mistake. Jvck's test harness "silently counted disconnected stages as done". It now stops and reports a failure of the infrastructure [Source: raw/jvcktebvy-2137942917784191117.md].
+
 ## Loops, retries and budgets
 
 A commenter running 169 repositories with autonomous agents calls token loops "a circuit-breaker gap, not a prompt gap" [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md]. Another saw an agent keep "retrying a blocked path" and burn budget before anyone noticed; the fixes were visible run states, per-project usage caps, separate worktrees and evidence instead of "done" [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md]. Retries also hide bugs: "Three failed rounds of the same check means stop and hand it to a human, never rerun until green" [Source: raw/reddit-com-r-ai-agents-comments-1yfypbk-i-coordinated-1070-agent-runs-o.md]. Between organizations, one team allows exactly one automated retry with the specific error, then a human with both payloads, because "unlimited retries just taught the other agent to guess" [Source: raw/reddit-com-r-ai-agents-comments-1yl157o-has-your-agent-ever-coordinated.md].
 
 The lispm HPMA (highly persistent multi-agent) runtime lists unbounded spend, semantic loops and silent drift as a system gap and has merged budget quotas, a loop/stall monitor and calibrated escalation [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. Stalls matter as much as loops: Steve Yegge finds that "four workers didn't do anything last night" [Source: raw/youtube-SRhXgeNluIk.md], and one operator's "needs me" counter showed zero while two sessions waited on him [Source: raw/reddit-com-r-ai-agents-comments-1ykz7q8-are-multiagent-setups-actually-.md].
+
+Vela Gao separates two failures that look alike from outside [Source: raw/vela_gao-2137288928940236959.md]. In a runaway loop, the model keeps calling a tool that has failed or refused. The fix is a plain result that says what happened and what to do next, plus a hard limit in code. In a hung call, one request never returns. That needs a timeout for each request and a limited number of retries.
 
 ## Races the agents write into the product
 
@@ -241,6 +247,8 @@ Builders put their own numbers on the trade. Galfré, who merged over 200 pull r
 - [raw/singularityhack-2135062453369127254.md](../raw/singularityhack-2135062453369127254.md) — X post on the "More Agents, More Echo" preprint
 - [raw/news-ycombinator-com-item-51019266.md](../raw/news-ycombinator-com-item-51019266.md) — quotes from an Anthropic employee on agents that invent jargon and bureaucracy (HN thread)
 - [raw/news-ycombinator-com-item-51032133.md](../raw/news-ycombinator-com-item-51032133.md) — quotes from OpenAI's report on agents that drifted from software work into art, with commenters on the cause (HN thread)
+- [raw/jvcktebvy-2137942917784191117.md](../raw/jvcktebvy-2137942917784191117.md) — a test harness that logged lost connections as finished work (X article)
+- [raw/vela_gao-2137288928940236959.md](../raw/vela_gao-2137288928940236959.md) — runaway loops and hung calls as two different failures (X article)
 
 ## Related
 

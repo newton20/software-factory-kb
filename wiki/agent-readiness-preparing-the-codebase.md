@@ -54,9 +54,18 @@ sources:
   - raw/hboon-2136446863888801935.md
   - raw/Stephan007-2136755093168955855.md
   - raw/trq212-2136923689232855137.md
-source_count: 51
+  - raw/BHolmesDev-2138680056377401591.md
+  - raw/jvcktebvy-2137942917784191117.md
+  - raw/difflet-2138650257999429910.md
+  - raw/KausthubhOS-2137257815341154416.md
+  - raw/BHolmesDev-2138010573598032078.md
+  - raw/nginitycloud-2137740950126403889.md
+  - raw/mamad_dev-2138642103106445705.md
+  - raw/hexudong08-2138072647628144883.md
+  - raw/reercetin-2138417352601469018.md
+source_count: 60
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Agent Readiness: Preparing the Codebase
@@ -140,6 +149,23 @@ A written recap of Tan's November 2026 talk adds examples. In Cursor's app, time
 
 pstack's `correct` skill makes the habit repeatable: "A class counts once it has happened twice." Each class of mistake then goes to the highest level that can stop it, and every new check must fail on a real past mistake before it is trusted. If the bad pattern is already common, the check fails only when a change adds more [Source: raw/github-com-cursor-plugins-pstack-review-skills.md]. [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) applies this to review findings.
 
+Newer reports point the same way. None is a large study:
+
+- rae1101x says that "rules in markdown broke 5 to 11 times in 258 checks, rules as code broke 0" [Source: raw/BHolmesDev-2138680056377401591.md].
+- In Jvck's 72 runs, agents followed the rules 92.9% of the time from one flat file, 98.0% when each stage had its own file, and 100% with a fixed check between stages. Jvck calls this "a small signal" from a test that was too easy [Source: raw/jvcktebvy-2137942917784191117.md].
+- After a large cleanup, difflet writes: "Mechanical rules only held when moved into code" [Source: raw/difflet-2138650257999429910.md].
+
+A check can also be wrong. Replay a new one on past pull requests before it can block, as described in [The Outer Loop](outer-loop-improving-the-factory.md).
+
+The t3code repository is a compact example of the whole approach. By kausthubh's account [Source: raw/KausthubhOS-2137257815341154416.md]:
+
+- `CLAUDE.md` is one line that points to `AGENTS.md`, so every agent gets the same rules.
+- There are 40 custom lint rules, many aimed at agent habits, and CI fails when the agent's prompts and tool lists grow.
+- The source of a key library sits in the repository, so agents read the real library and never edit it.
+- Tests use a free fake model that replays answers. A real model runs only when it is needed.
+- Each new worktree starts with a read-only copy of real data, not an empty database.
+- No document lists the features, because "agents can read the code".
+
 ## Tests and a runnable app
 
 App Vitals calls test readiness the first big step: an agent researches the codebase, designs the ideal test layers from scratch (unit, integration, end-to-end, smoke), then reconciles with what exists and decides what to keep, drop and add. On an established repository the first plan can take "several hours of reviewing" (the hosts' example: a proposed move from Maven to Gradle is a change a person should turn down), after which the job runs nightly to hold a 90% coverage bar [Source: raw/youtube-LJawI1UspTw.md]. Coverage alone can mislead. At Orbi, an audit by three read-only Codex sessions flagged 34% of 5,087 tests as asserting implementation details (29% without one shared-helper pattern), which its author treats as a rough size. The author partly blames an AGENTS.md that stated a principle; it now lists forbidden test forms by name, which the agent "followed... far more literally than a principle" [Source: raw/reddit-com-r-chatgptcoding-comments-1yjtrzw-i-had-3-readonly-codex-sess.md]. See [Verification and Review](verification-and-review.md).
@@ -149,6 +175,8 @@ Agents also need to run the product. Paul Iusztin's QA agent needs "one command 
 Anthropic gives those steps the most weight. Its skills post says verification skills "have had the most measurable impact on Claude’s output quality internally" and that it can be worth an engineer's week to make them excellent. It gives no figures [Source: raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md]. The recipe is a skill called `verify`, stored as close to the code as you can [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md], that starts the app, waits until it is healthy, exercises the changed flow and reports what it saw [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md]. Fix anything flaky in it first: "People ignore verification they don't trust" [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md]. A commenter on Boris Cherny's thread adds a condition: the step must read the real object, "not the agent's summary of it", after a sub-agent reported a draft as updated while the file was unchanged [Source: raw/bcherny-2135821781680509089.md].
 
 Osmani's version for agents: unwritten knowledge does not count, since "a rule that only exists in someone's head is basically non-existent", so each thing you would have checked by hand should become a test case [Source: raw/addyosmani-2133821323004760171.md]. Build time is part of readiness too. Pyn cut its CI from ten minutes to ninety seconds over a few weeks, about a third of it by having the agent list the checks it already ran in a git trailer; main still runs them all [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. A Hacker News commenter at the other end waits an hour for end-to-end tests and finds that pull requests take "forever" to merge [Source: raw/news-ycombinator-com-item-50903585.md]. Anthropic runs only the tests that matter for each change, chosen by fixed rules from past results and package relevance. Its reason goes beyond cost: people can tell which failures do not apply to them, while agents need a specific set of valid tests [Source: raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md].
+
+Slow checks can put people off using agents at all. Ben Holmes of Warp, a vendor, says that cutting a test run from 102 seconds to 17.5 "made the difference for whether they'd use agents at all" for the design team [Source: raw/BHolmesDev-2138010573598032078.md]. [Verification and Review](verification-and-review.md) covers how the time was cut and what replies object to.
 
 ## Context files: short maps, glossaries and decision logs
 
@@ -160,11 +188,22 @@ Where plans should live is not settled. A ClickHouse Loom issue read 139 Hacker 
 
 Context files are shrinking. Anthropic's December guide says CLAUDE.md "should really only include the things that Claude cannot see from your code", and tells readers to drop folder descriptions, all-capitals IMPORTANT and MUST ("Claude applies those too widely") and fixes for old mistakes. For each rule that stays, say why. Its `/doctor prompt-audit` command checks the file against the current model and is worth rerunning "whenever you move to a new model" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. A third-party skill pack built on the guide applies the same cuts to other harnesses [Source: raw/daniel_mac8-2133698894164791514.md]. Tw93 would delete 20% to 30% of all rules and skills every few months [Source: raw/HiTw93-2136827637171732903.md]; [Entropy, Model Churn and the Bitter Lesson](entropy-model-churn-and-the-bitter-lesson.md) covers how to choose what goes. It also describes a cut that went wrong: Hwee-Boon Yar removed rules that were also written in a skill, and an agent stopped following one of them the next day [Source: raw/hboon-2136446863888801935.md].
 
+Two cleanups from late December show what shrinking can gain and lose:
+
+- **Reza Rezvani** worked on a test copy, moved old release notes out of its `CLAUDE.md` and cut the file from 916 lines to 264. Codex gave 36 right answers out of 36 across three versions of the file. With the short one, though, all three sessions searched the archive for a rule about releases, so Rezvani chose to put that one line back [Source: raw/nginitycloud-2137740950126403889.md]. Rezvani's question for each paragraph is "Would I reject a pull request today because of something written in that paragraph?" [Source: raw/nginitycloud-2137740950126403889.md].
+- **difflet** went from 44 active skills to 13, and from 42.6 KB of fixed context to 20.9 KB. The first fault on the list was an old rule left beside its replacement: "Both lines loaded together and the model flipped a coin every turn" [Source: raw/difflet-2138650257999429910.md]. difflet reports better behavior but no test.
+
+What does this text cost? mamad_dev measured what four agents send before any work, in an empty project. The total ran from 6,851 tokens for OpenCode to 12,434 for Claude Code. A 200-line rules file added about 5,800 in each. Ten skills added only 261 to 1,117, because the agents send a short list. One tool server with 25 tools added between 16 and 5,554, depending on the agent [Source: raw/mamad_dev-2138642103106445705.md].
+
+A long skill list has a hidden cost. Xudong's Claude Code session listed 162 skills, and 119 of them showed a name and no description. Claude Code had dropped about 100 of the descriptions to fit its budget, "with no warning on screen". In an earlier test on a shorter list, Opus 5.5 chose the right skill for all 23 requests with descriptions, and for 18 or 19 with names only [Source: raw/hexudong08-2138072647628144883.md].
+
 Teams that use more than one tool can end up with two rule files that disagree. kvro's fix is to keep the rules in AGENTS.md and leave a single line in CLAUDE.md that imports it. By kvro's account, Claude Code has read AGENTS.md by itself only since version 2.1.277, and only when there is no CLAUDE.md in the folder or above it [Source: raw/0xkvro-2135740702583599275.md]. In a reply that promotes a memory product, Christian Buckner says an audit of 76 top GitHub repositories found AGENTS.md in 71, and that "9 of 10 teams hand-maintaining both" files had let them drift apart. Buckner also warns that imports load everything on the first turn, which pushed 27.6% of the repositories past 200 lines [Source: raw/0xkvro-2135740702583599275.md].
 
 What is left is intent that the code cannot show. Boris Cherny is experimenting with three files in each repository, `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/SECURITY.md`, and finds threat models "especially useful": without them, "Claude can assume the worst and be overly conservative" [Source: raw/bcherny-2135821781680509089.md]. Inside a skill, Anthropic calls the list of known traps ("gotchas") the "highest-signal content". The description should say when to use the skill, because the agent picks skills by reading descriptions [Source: raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md].
 
-> CONTRADICTION: Vendors and practitioners here recommend skills and instruction files, but two tests found no gain. In the part of Paul Iusztin's 90-trial benchmark that compared setups (one app built from a spec, three trials per combination), "Adding skills, MCP servers, and docs brought no measurable gain", with a few exceptions [Source: raw/pauliusztin_-2133497938533884308.md], and in Paradigm's controlled runs a skill of research heuristics "had no impact on the performance of the agent" [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Iusztin adds that researchers at ETH Zurich and LogicStar.ai found the same for AGENTS.md-style files; that study is not in this KB. Both tests covered one narrow kind of task, and neither tested project-specific facts that the agent could not find in the code. Anthropic says verification skills helped it most [Source: raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md], but publishes no numbers. The claims may both be true, since those skills hold project-specific steps.
+> CONTRADICTION: Vendors and practitioners here recommend skills and instruction files, but two earlier tests found no gain. In the part of Paul Iusztin's 90-trial benchmark that compared setups (one app built from a spec, three trials per combination), "Adding skills, MCP servers, and docs brought no measurable gain", with a few exceptions [Source: raw/pauliusztin_-2133497938533884308.md], and in Paradigm's controlled runs a skill of research heuristics "had no impact on the performance of the agent" [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md]. Iusztin adds that researchers at ETH Zurich and LogicStar.ai found the same for AGENTS.md-style files; that study is not in this KB. Both tests covered one narrow kind of task, and neither tested project-specific facts that the agent could not find in the code. Anthropic says verification skills helped it most [Source: raw/claude-dev-blog-lessons-from-building-claude-code-how-we-use-skills.md], but publishes no numbers. The claims may both be true, since those skills hold project-specific steps.
+
+A third test is more negative, with exceptions. RELAI, which sells agent evaluation tools, tried six popular skills on 15 real bugs. As Recep Emre Erçetin reports it, 18 of the 24 pairings of skill and agent setup gave fewer fixes ready to merge than no skill. The same skill went up with one agent and down with another: with Ponytail, Codex rose from 20 to 24 of 45 attempts, and Claude Code with Opus fell from 20 to 17 [Source: raw/reercetin-2138417352601469018.md]. Erçetin says that these differences are not statistically established. Erçetin's explanation is that "A valuable skill contributes something the agent is actually missing", such as where a project keeps its refund logic and which tests protect it [Source: raw/reercetin-2138417352601469018.md].
 
 **Compiler analysis.** Most of Iusztin's 90 trials did not test skills or docs. Four setups on two stacks with three trials each make 24. Ten feature and bug tasks on two stacks with three trials each make 60, all on the bare setup. That leaves 6, which would fit the software factory runs, but the article does not say so [Source: raw/pauliusztin_-2133497938533884308.md].
 
@@ -253,6 +292,15 @@ Large legacy repositories are the hard case. Böckeler doubts retrofitting a har
 - [raw/hboon-2136446863888801935.md](../raw/hboon-2136446863888801935.md) — a rule lost when AGENTS.md was trimmed; some replies promote products (X post)
 - [raw/Stephan007-2136755093168955855.md](../raw/Stephan007-2136755093168955855.md) — a Lean model that no longer matched the code; promotes the author's own repository (X post)
 - [raw/trq212-2136923689232855137.md](../raw/trq212-2136923689232855137.md) — an agent's own list of choices as material for a decision log (X post by a vendor employee)
+- [raw/BHolmesDev-2138680056377401591.md](../raw/BHolmesDev-2138680056377401591.md) — a reply's count of broken rules in Markdown and in code (X article by a vendor employee, with replies)
+- [raw/jvcktebvy-2137942917784191117.md](../raw/jvcktebvy-2137942917784191117.md) — rule-following from one file, scoped files and a check, in a test the author calls too easy (X article)
+- [raw/difflet-2138650257999429910.md](../raw/difflet-2138650257999429910.md) — an instruction cleanup: 44 skills to 13, and what had gone wrong (X post with images)
+- [raw/KausthubhOS-2137257815341154416.md](../raw/KausthubhOS-2137257815341154416.md) — nine things the t3code repository does for agents (X post)
+- [raw/BHolmesDev-2138010573598032078.md](../raw/BHolmesDev-2138010573598032078.md) — faster tests decide whether a team uses agents (X article by a vendor employee)
+- [raw/nginitycloud-2137740950126403889.md](../raw/nginitycloud-2137740950126403889.md) — 652 lines moved out of a CLAUDE.md in a test copy, and one put back (X article)
+- [raw/mamad_dev-2138642103106445705.md](../raw/mamad_dev-2138642103106445705.md) — how many tokens four agents send before any work (X post)
+- [raw/hexudong08-2138072647628144883.md](../raw/hexudong08-2138072647628144883.md) — 162 installed skills, 119 of them listed by name only (X post)
+- [raw/reercetin-2138417352601469018.md](../raw/reercetin-2138417352601469018.md) — second-hand report of a vendor's test of six popular skills (X post)
 
 ## Related
 

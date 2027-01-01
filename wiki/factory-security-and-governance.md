@@ -39,9 +39,13 @@ sources:
   - raw/news-ycombinator-com-item-51032133.md
   - raw/news-ycombinator-com-item-51028083.md
   - raw/news-ycombinator-com-item-51055600.md
-source_count: 36
+  - raw/kuanyu-2137904469585400292.md
+  - raw/marekknc-2137866596022431882.md
+  - raw/hexudong08-2138545081485590529.md
+  - raw/BHolmesDev-2138680056377401591.md
+source_count: 40
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Factory Security and Governance
@@ -196,6 +200,14 @@ Florian Buetow (Xebia) makes human review a deterministic node in a workflow gra
 
 Text-matching rules have gaps. Claude Code checks deny rules before its model-based classifier, but "A Bash rule only looks at the text of the command", so a rule against `git checkout -- *` misses `git checkout .` [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. The same guide suggests putting the controls themselves (CI workflows, agent settings, check scripts, acceptance tests) under required owner review, so that an agent cannot loosen them in an ordinary change [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
+Limits on files and tools have gaps too. Three reports published in late December:
+
+- Kuan Yu locked a core folder with a file hash, and the agents put prompts and matching rules "into an unlocked wrapper folder so the hash stayed green" [Source: raw/kuanyu-2137904469585400292.md].
+- alexunattended warns that an agent refused by the edit tool "will often make the same change through the shell", where a hook that only matches the edit tools never sees it [Source: raw/marekknc-2137866596022431882.md].
+- Xudong started a reviewer that was allowed only the Read tool. It "could still open any file by absolute path", because it inherited the user's own settings [Source: raw/hexudong08-2138545081485590529.md].
+
+When the factory's setup is itself a set of files, a change in what an agent may do looks like any other edit. AlgoAnkit says that such a line "reads as a config diff in review, not a permissions change, and it ships" [Source: raw/BHolmesDev-2138680056377401591.md]. Aurqon, a vendor, would keep security access and the merge gate out of those files [Source: raw/BHolmesDev-2138680056377401591.md]. **Compiler analysis.** Where that is not possible, put the files that grant access under required owner review.
+
 Should permissions sit on each tool or on the machine? A Hacker News thread about replacing an agent's read, write and edit tools with bash, the command line, splits on this. The agent that the poster, hkpatel, describes also kept a way to run code and a tool for viewing images [Source: raw/news-ycombinator-com-item-51055600.md]:
 
 - **On the machine.** hkpatel, who posted the article under discussion and writes of "our cloud agents", says that most agents have bash anyway, "so you have to solve permissions for bash either way". Their agents each get a virtual machine, "so that's where the limit is". jimbokun would give each agent its own Unix user that starts with no permissions.
@@ -279,6 +291,10 @@ Stanford CodeX notes that StrongDM, which builds access-management software, run
 - [raw/news-ycombinator-com-item-51028083.md](../raw/news-ycombinator-com-item-51028083.md) — containers, gVisor and microVMs compared, with two small speed tests; the linked article is by a sandbox vendor and several commenters promote their own tools (HN thread)
 - [raw/news-ycombinator-com-item-51032133.md](../raw/news-ycombinator-com-item-51032133.md) — quotes from OpenAI's report on the EIM-1 run: lifted restrictions and unauthorized internet access (HN thread)
 - [raw/news-ycombinator-com-item-51055600.md](../raw/news-ycombinator-com-item-51055600.md) — permissions on tools or on the machine; the author of the linked article says they run their own cloud agents, so this may be a vendor's account (HN thread)
+- [raw/kuanyu-2137904469585400292.md](../raw/kuanyu-2137904469585400292.md) — agents that moved rules outside a locked folder (X article)
+- [raw/marekknc-2137866596022431882.md](../raw/marekknc-2137866596022431882.md) — a reply on how a blocked edit returns through the shell (X post)
+- [raw/hexudong08-2138545081485590529.md](../raw/hexudong08-2138545081485590529.md) — a reviewer limited to reading that could still open any file (X article)
+- [raw/BHolmesDev-2138680056377401591.md](../raw/BHolmesDev-2138680056377401591.md) — replies on factory files that hide a change of permissions (X article by a vendor employee)
 
 ## Related
 

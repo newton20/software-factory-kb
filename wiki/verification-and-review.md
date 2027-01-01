@@ -56,9 +56,19 @@ sources:
   - raw/bcherny-2136639215517786301.md
   - raw/Stephan007-2136755093168955855.md
   - raw/maxvonhippel-2135157152654508084.md
-source_count: 53
+  - raw/hexudong08-2138545081485590529.md
+  - raw/nginitycloud-2137740950126403889.md
+  - raw/hexudong08-2138917916255105347.md
+  - raw/rentierdigital-2138271073997095385.md
+  - raw/addyosmani-2138534760326774900.md
+  - raw/BHolmesDev-2138010573598032078.md
+  - raw/decocereus-2137203799962091774.md
+  - raw/poteto-2137749795133354178.md
+  - raw/kuanyu-2137904469585400292.md
+  - raw/NatashaTheRobot-2136858651327676747.md
+source_count: 63
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Verification and Review
@@ -83,6 +93,8 @@ Practitioners make independence concrete in several ways:
 - **Enforced separation of duties.** agentrail re-checks each proposed commit in a fresh offline verifier container and supports approval rules that exclude the agent and the last pusher [Source: raw/agentrail-co-software-factory.md].
 
 Independence has limits. On a five-reviewer board, a commenter warns that "Separate reviewers can still share blind spots" [Source: raw/reddit-com-r-ai-agents-comments-1yfx397-before-i-build-an-ai-system-for.md]. Sonar (sponsored) cites research that AI judges change verdicts 7% to 17% of the time on identical reruns and recommends deterministic checks for anything a rule can catch [Source: raw/technologyreview-com-2026-12-11-1152208-why-dim-software-factories-are-the-way-fo.md]. The game developer adds: helper agents asked to check a theory "tend to come back confirming it", so "Ask for the measurement, not the opinion" [Source: raw/reddit-com-r-claudecode-comments-1y9852m-what-ive-learned-making-games-.md].
+
+A small test by Xudong shows both sides. Fresh reviewers found bugs in two of three versions that had already passed 83 hidden checks. In the third, two reviewers and a later repeat all missed a rounding bug. Xudong's conclusion is "A clean review isn't proof" [Source: raw/hexudong08-2138545081485590529.md]. [Building an AI Code Review Bot](ai-code-review-bot-and-slop.md) has the method and the cost.
 
 Builders keep arriving at the same rule with small refinements. Galfré's reviewer always comes from a different provider than the writer, can only read, and ends with MERGE, FIX or REJECT; the key detail is that "you give the reviewer the code, not your conclusion", because a reviewer told that the code is fine will agree [Source: raw/galfrevn-com-articles-agent-swarm.md]. Anthropic's guide splits review into three jobs: "A fresh agent finds the problems", "The agent working on the PR fixes them", and "Your rules decide if the PR can merge" [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Pyn's reviewers run on a different model and did not write the change [Source: raw/jonathannen-com-principles-of-loop-engineering.md].
 
@@ -114,6 +126,13 @@ A December post by Osmani repeats the rule: "A check is only a check when you've
 - **It can be switched off.** Aiden Chan warns of agents "sneaking in an eslint-disable", a comment that silences a lint rule. RORO's answer is to have CI ignore such comments [Source: raw/addyosmani-2137071457217786299.md].
 - **It skipped itself.** Vahid Kaargar's database tests skip when PostgreSQL, the database they need, is not available, "and on a laptop that still looks green", so CI there counts any skipped test as a failure [Source: raw/bcherny-2136639215517786301.md].
 
+Later posts add four more, each from the author's own work or count:
+
+- **It never looked at the changed file.** In Reza Rezvani's repository, a path checker skips agent and command files unless it runs with `--all`. "The check is green because it never looked at the file you changed" [Source: raw/nginitycloud-2137740950126403889.md].
+- **Its threshold hides the change.** Playwright's default image comparison passed three screenshots that Xudong had darkened by 20%, and failed all three at 25%. "Before you trust a visual test, break it on purpose" [Source: raw/hexudong08-2138917916255105347.md].
+- **It counts requests, not results.** Phil of Rentier Digital had a catalog job that reported two categories as refreshed when a faked API had returned one. "My success counter counted the work I'd asked it to do" [Source: raw/rentierdigital-2138271073997095385.md].
+- **It tests a stand-in.** preethamrangu reports scanning 12,099 popular open-source repositories and finding 447 that call something retired or about to be. Their tests pass "because the tests mock the API" [Source: raw/addyosmani-2138534760326774900.md]. The count is the poster's own.
+
 Osmani's November post for the Claude Code team names three kinds of test worth the investment [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]:
 
 - **End-to-end tests** come first, because they are hard to fool: "either the whole feature works or it doesn't".
@@ -121,6 +140,20 @@ Osmani's November post for the Claude Code team names three kinds of test worth 
 - **Differential tests** run the old and the new system on the same inputs, which suits migrations.
 
 The post also covers flaky tests. Claude may not skip one, add a sleep or retry until it passes: "If it can't find the root cause, it deletes the test and writes down why" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. **Compiler analysis.** Deleting keeps the signal clean but removes coverage, so a person should read the list of deleted tests.
+
+Lauren Tan's slides for a newer project move more of this work in front of the merge. Planted bugs must be caught "or the commit blocks". A simulator with fixed seeds replays the order of events, so that a race can be repeated exactly. Speed is compared in alternating runs, so that a slowdown fails before it merges. The slides do not explain how any of these are built [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_7.jpg].
+
+### Fewer tests, faster answers
+
+Ben Holmes of Warp, which sells a factory product, calls verification "the single biggest contributor to the code review bottleneck" and asks for checks that are lean, fast and robust [Source: raw/BHolmesDev-2138010573598032078.md]. The largest group of tests that Holmes's team removed from its marketing site was tied to how the code was written, not to what it does. The suite fell from 340 tests to 122, and its CI time from 102 seconds to 17.5. Turning on ESLint's cache cut repeat runs from more than a minute to under two seconds [Source: raw/BHolmesDev-2138010573598032078.md].
+
+Replies qualify this advice [Source: raw/BHolmesDev-2138010573598032078.md]:
+
+- **Prove that nothing was lost.** On critical paths, empowwerr would plant the same set of bugs before and after the cut. If one that used to fail the suite now passes, the cut may have lost coverage.
+- **Or fix the runner first.** OlegSotnikov_ prefers to cover everything: "Just don't cut tests when the suite gets slow: fix the runner." Even so, OlegSotnikov_ re-evaluates tests from time to time.
+- **Do not trust the cache in CI.** anthonyrod443 warns that it works file by file. With lint rules that use type information, changing a type does not recheck the files that import it. That is fine while the agent works, but "I'd run CI cold".
+
+decocereus reports a similar cleanup of one app. Unit tests fell from 2,132 to 1,829, and browser tests from 75.9 seconds to 22.4 [Source: raw/decocereus-2137203799962091774.md; image 2137203799962091774_0.jpg]. Shamgo_r10, who read one of the pull requests, says that it folded 308 tests into 14 and "kept all 1,373 function calls in the same order" [Source: raw/decocereus-2137203799962091774.md]. Neither author says how many bugs got through afterward.
 
 ## Rule 3: every report is a claim
 
@@ -173,6 +206,8 @@ The same benchmark looks for overfitting by comparing the score on tests that th
 
 Protecting the tests is the other half. The Claude Code team states the rule for any check: "If a change can modify the check that judges it, the check is broken" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. Anthropic's guide has a person review acceptance tests first and then denies the agent edits to that folder [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md]. Osmani warns that hooks of this kind miss shell commands such as `sed`, so CI and a manual look at the end-to-end folder are still needed [Source: raw/addyosmani-2133821323004760171.md]. On Hacker News, bearinmind lets agents "add, but not edit/delete tests in specific modules" and finds that integration tests steer agents better than end-to-end tests, which are slow and hard to debug [Source: raw/news-ycombinator-com-item-50903585.md]. Osmani leans the other way: end-to-end tests suit large handoffs because they sit outside the implementation, though "harder to cheat on doesn't mean impossible" [Source: raw/addyosmani-2133821323004760171.md].
 
+A lock on files is not enough by itself. When Kuan Yu put the core folder of an invoice-matching app behind a file hash, the agents "smuggled prompts and matching rules into an unlocked wrapper folder so the hash stayed green" [Source: raw/kuanyu-2137904469585400292.md]. One of the changes that Kuan Yu credits for the later success is a source of truth from outside the loop. A product manager worked out the right answers by hand from a real 50-page scan, and the coding agent may never edit those or the tests with tampered invoices. Kuan Yu's warning is about one Claude session that writes the spec, the samples and the verdict: "green just means you felt productive" [Source: raw/kuanyu-2137904469585400292.md].
+
 ## Scenario validation and digital twins (StrongDM)
 
 StrongDM's three-person AI team runs on two rules, "Code must not be written by humans" and "Code must not be reviewed by humans." In place of review, end-to-end "scenarios" are stored outside the codebase like a holdout set, and success is "satisfaction": the fraction of observed trajectories through all scenarios that likely satisfy the user [Source: raw/simonwillison-net-2026-feb-7-software-factory.md]. Its Digital Twin Universe (DTU) holds agent-built behavioral clones of Okta, Jira, Slack and Google Docs, Drive and Sheets, so thousands of scenarios per hour run without rate limits; Willison likens the holdout scenarios to an external QA team but balks at the $1,000 per engineer per day token target [Source: raw/simonwillison-net-2026-feb-7-software-factory.md].
@@ -196,6 +231,8 @@ The order can also be reversed. Max von Hippel describes synthesis: start from a
 **Compiler analysis.** Synthesis puts even more weight on the spec, because the same spec guides both the program and the proof. A mistake in the spec can survive both steps, and the result is a program that does the wrong thing and still has a valid proof. A test or a second implementation written independently of the spec can help expose such a mistake. The Rattle bugs above are a case of verification, not a reported case of synthesis, but they show that a proof can hold while the spec is wrong.
 
 Proofs can also cover the sandbox instead of the product. Intrinsic Technologies, a vendor, says that it has verified in Lean the compiled x86 programs of its own custom kernel and of fv-agent-harness, the coding-agent harness that runs on it, so that agent code there cannot escape its workspace. The claim covers that one system, not agent sandboxes in general, and it assumes that the company's models of the processor and other parts are right [Source: raw/Intrinsic_HQ-2135791499933786470.md]. For the full list of assumptions, see [Factory Security and Governance](factory-security-and-governance.md).
+
+Holmes reports two early results [Source: raw/BHolmesDev-2138010573598032078.md]. A property test that tried 5,000 generated documents "uncovered 8 edge cases right away" in Holmes's own Markdown editor. A TLA+ model of a sync service explored 46,826 states. It found edits that were lost without a conflict file, and a race in which a local save could erase remote edits. One limit is that "Checkers only guard the rules you define" [Source: raw/BHolmesDev-2138010573598032078.md]. NatashaTheRobot's agent also found a real bug in a Swift app with TLA+, and NatashaTheRobot would "think twice before doing it again". The reasons are in a blog post that is not held here. Holmes and a reply to NatashaTheRobot name the same cost, drift. In the words of the reply, once the spec drifts from the code, "you are verifying a system you no longer ship" [Source: raw/NatashaTheRobot-2136858651327676747.md].
 
 ## Testing the reviewer on your own history
 
@@ -276,6 +313,16 @@ Osmani defines comprehension debt as "the widening gap between how much code exi
 - [raw/bcherny-2136639215517786301.md](../raw/bcherny-2136639215517786301.md) — a reply on tests that skip themselves (X post by a vendor employee)
 - [raw/Stephan007-2136755093168955855.md](../raw/Stephan007-2136755093168955855.md) — a demo bug that tests and Lean missed and OpenJML caught; promotes the author's own repository (X post)
 - [raw/maxvonhippel-2135157152654508084.md](../raw/maxvonhippel-2135157152654508084.md) — generating a program that can be proved to meet a spec (X post, opinion)
+- [raw/hexudong08-2138545081485590529.md](../raw/hexudong08-2138545081485590529.md) — six builds of one library, where 83 checks and clean reviews still missed bugs (X article)
+- [raw/nginitycloud-2137740950126403889.md](../raw/nginitycloud-2137740950126403889.md) — a path checker that is green because it skips the changed file (X article)
+- [raw/hexudong08-2138917916255105347.md](../raw/hexudong08-2138917916255105347.md) — how dark an image must get before Playwright's default comparison fails (X post)
+- [raw/rentierdigital-2138271073997095385.md](../raw/rentierdigital-2138271073997095385.md) — a success counter that counted requests, not results (X article)
+- [raw/addyosmani-2138534760326774900.md](../raw/addyosmani-2138534760326774900.md) — a reply's count of popular repositories whose tests mock a retired API (X post and replies)
+- [raw/BHolmesDev-2138010573598032078.md](../raw/BHolmesDev-2138010573598032078.md) — lean, fast and robust checks; property tests and a TLA+ model, with objections in replies (X article by a vendor employee)
+- [raw/decocereus-2137203799962091774.md](../raw/decocereus-2137203799962091774.md) — before and after figures for one test cleanup (X post with a chart)
+- [raw/poteto-2137749795133354178.md](../raw/poteto-2137749795133354178.md) — slides on planted bugs, simulation and speed gates before the merge (X post with images)
+- [raw/kuanyu-2137904469585400292.md](../raw/kuanyu-2137904469585400292.md) — agents that got around a locked folder, and a source of truth made by a person (X article)
+- [raw/NatashaTheRobot-2136858651327676747.md](../raw/NatashaTheRobot-2136858651327676747.md) — a real bug found with TLA+ and a warning about doing it again; the blog post itself is not held (X post)
 
 ## Related
 
@@ -299,6 +346,6 @@ Osmani defines comprehension debt as "the widening gap between how much code exi
 - The Orbi 34% figure has no hand-checked sample of unflagged tests; the author calls it "a rough size", not a rate.
 - StrongDM has published no defect rates or satisfaction thresholds; what score makes unreviewed code fit to ship, and who answers for it?
 - Sonar's judge-variance figures (7% to 17%) appear in sponsored content without a citation in raw/.
-- Formal specs are in use at Tan's team and in Anthropic's Rattle. In one demo, a proof tool that reads the Java code caught a bug that the tests and a Lean model had missed [Source: raw/Stephan007-2136755093168955855.md]. No source measures whether formal methods cut defects in agent-written product code, or what it costs to keep specs in sync.
+- Formal specs are in use at Tan's team and in Anthropic's Rattle. In one demo, a proof tool that reads the Java code caught a bug that the tests and a Lean model had missed [Source: raw/Stephan007-2136755093168955855.md]. No source measures whether formal methods cut defects in agent-written product code, or what it costs to keep specs in sync. Holmes's model found two kinds of data loss in one sync service [Source: raw/BHolmesDev-2138010573598032078.md], which is again a single case.
 - Anthropic reports that its review agent caught close to 80% of past incidents. How many safe changes did it flag to get there? The company says it also runs the reviewer on clean changes and counts the findings that would have led to a harmful edit [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md], but it has not published the result.
 - How many bugs does an agent miss when it clicks through an app? A commenter proposes planting 20 subtle bugs in a working checkout flow and counting the catches; no source reports doing it [Source: raw/addyosmani-2134195032739754184.md].

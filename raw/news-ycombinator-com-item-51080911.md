@@ -5,7 +5,9 @@ author: jacobobryant
 date: 2026-12-28
 fetched: 2026-12-29
 type: forum-thread
-status: raw
+status: compiled
+compiled_to: [wiki/case-studies-and-implementations.md, wiki/criticisms-and-open-debates.md]
+compiled_date: 2027-01-01
 source_method: hn_algolia_api
 points: 148
 linked_url: https://obryant.dev/p/little-software-factory/

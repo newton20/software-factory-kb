@@ -46,9 +46,13 @@ sources:
   - raw/claude-dev-blog-the-work-after-you-open-a-pr.md
   - raw/bcherny-2136639215517786301.md
   - raw/news-ycombinator-com-item-50992330.md
-source_count: 43
+  - raw/JakeMRuth-2138697964323319870.md
+  - raw/poteto-2137749795133354178.md
+  - raw/hexudong08-2138545081485590529.md
+  - raw/andyasprou-2137651080490029127.md
+source_count: 47
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Getting Started Playbook: Building Your First Software Factory
@@ -59,11 +63,15 @@ This playbook turns the knowledge base into an ordered build plan. The sources t
 
 Linear's CEO frames factories as automations of a specific kind of work: "I want to automate bug fixing, so make a factory for that", or a maintenance loop such as removing feature flags engineers forget to clean up [Source: raw/youtube-EbZHAgYglbw.md]. Firecrawl's advice is the same at the gate level: pick the stage where agents produce the most rework and put one gate there, and skip the fleet and the orchestrator at first [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. Snowflake describes its own journey as crawl, walk, run through four phases (inner loop, release, product process, org) rather than starting with the reorganization [Source: raw/youtube-dx9WXeDSg7I.md].
 
+Jake Ruth gives engineers who do not know where to start the same advice: find one flow or series of steps that you often do with agents, "and just automate that". Ruth's two examples are a code review loop, and a release checker that watches merged changes in production [Source: raw/JakeMRuth-2138697964323319870.md].
+
 - **Build:** a written definition of the work type, its trigger, and what "done" means.
 - **Signal:** you can describe the factory in one sentence ("bug reports with a repro become reviewed PRs").
 - **Details:** [what-is-a-software-factory.md](what-is-a-software-factory.md), [case-studies-and-implementations.md](case-studies-and-implementations.md).
 
 Before building anything, check that you need it. Galfré, who runs a swarm daily, says "For a small project, a single Claude Code session is enough" [Source: raw/galfrevn-com-articles-agent-swarm.md], and when Paul Iusztin had Claude Code build one app from scratch, a bare setup scored 95% against 90% for a full factory configuration that cost two or three times as much (the article gives both figures) [Source: raw/pauliusztin_-2133497938533884308.md]. "Bare" meant no extra skills, tool servers or documentation links. The agent still got a detailed build specification and 34 of the 92 tests to check its work against. Other trials in the same benchmark added features to an existing build or fixed bugs in it [Source: raw/pauliusztin_-2133497938533884308.md]. This is weak evidence: the article does not say how many of its 90 trials tested the factory, and [What it costs](economics-org-change-and-the-human-role.md) works out a likely number. Iusztin recommends the bare setup for quick prototypes and experiments, "until you are sure you care about code quality and keeping the code for the long run" [Source: raw/pauliusztin_-2133497938533884308.md]. Run your chosen work type through a plain session first and keep the result as the baseline that the factory has to beat.
+
+Lauren Tan's own short version for "your own repo" has four steps [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_8.jpg]: write short skills and leave anything mechanical to types and tests; give building and review to different models; let one queue write to main; and test every skill edit before keeping it. The steps below cover the same ground in more detail.
 
 ## Step 1: Make the repo trustworthy before making it parallel
 
@@ -88,6 +96,8 @@ Make the gate mechanical where you can. With Claude Code, a stop hook that exits
 Claude Code hooks run outside its sandbox, the feature that limits which files and hosts a command can reach. On your own machine, the tests that a hook starts are therefore not held back by it. For this reason, the longer example hooks in Anthropic's guide run their checks only in cloud sessions. The guide's short first example has no such guard [Source: raw/claude-dev-blog-rethinking-claude-code-best-practices.md].
 
 A code review bot fits this step well, because it adds a gate without giving an agent write access. Start with a reviewer that only reads, reports privately, and has been tested on bugs you already fixed. [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md) gives the design, and the [build brief](../outputs/build-brief-code-review-bot-and-bot-workspace.md) turns it into milestones. Cap the review rounds from the start. After three, Anthropic's reviewer asks the author to rethink the approach, and after the first few passes it looks only at the new diff. Extra full rounds can still be worth it on a risky change [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md].
+
+Make each blocking comment show a failure. Xudong's review prompt asks for "a failing test instead of an opinion" [Source: raw/hexudong08-2138545081485590529.md], and Tan's rule is "Block only on live repros" [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_8.jpg].
 
 If you do only one thing in this step, give the agent a way to run the product. The Claude Code team's rule is "Running the app end to end matters more than tests" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md], and it stores the steps in a `verify` skill [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md].
 
@@ -120,6 +130,8 @@ Anthropic's policy is a usable starting template: no human for small changes wit
 Florian Buetow names two purposes for a factory: governance, and "control over improving the factory" [Source: raw/youtube-tnokpn0xs8c.md]. Record traces of every run, use an agent as a first-pass judge over them to find where runs loop or misuse tools, and fix the shared skill or rule once so it improves every run [Source: raw/youtube-tnokpn0xs8c.md]. Put each fix in the strongest layer available: a lint rule or test beats a sentence in a prompt [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. If agents may propose changes to the factory, keep the tests that judge those changes where the agents cannot edit them, as several replies to a forecast of self-improving factories advise [Source: raw/zachlloydtweets-2133970569779638723.md].
 
 Your past bugs are a good place to start. Boris Cherny has Claude read them and write the CI checks that would have prevented them, and repliers advise confirming that each new check fails on the code from before the fix [Source: raw/bcherny-2136639215517786301.md]. [The Outer Loop](outer-loop-improving-the-factory.md) has the reported results and their limits.
+
+Before a new check can block anyone, replay it on your last 100 merged pull requests. When Polaris, a vendor, did this, five of its 22 drafted checks would have blocked 13 good changes. The replay measures false alarms, not benefit: the eight checks that Polaris kept caught nothing in those 100 either [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_2.jpg].
 
 - **Build:** run traces, a weekly review of failures, a place where corrections become checks or shared skills.
 - **Signal:** the same failure does not recur after its fix lands.
@@ -213,6 +225,10 @@ Steve Yegge reports that his factories turn into "garbage mountain every single 
 - [raw/claude-dev-blog-the-work-after-you-open-a-pr.md](../raw/claude-dev-blog-the-work-after-you-open-a-pr.md) — an example verify skill (vendor)
 - [raw/bcherny-2136639215517786301.md](../raw/bcherny-2136639215517786301.md) — writing CI checks from past bugs (X post by a vendor employee)
 - [raw/news-ycombinator-com-item-50992330.md](../raw/news-ycombinator-com-item-50992330.md) — malicious skills on a public directory (HN thread)
+- [raw/JakeMRuth-2138697964323319870.md](../raw/JakeMRuth-2138697964323319870.md) — start with one flow you already repeat (X post)
+- [raw/poteto-2137749795133354178.md](../raw/poteto-2137749795133354178.md) — a four-step setup and a review rule from an unreleased project (X post with images)
+- [raw/hexudong08-2138545081485590529.md](../raw/hexudong08-2138545081485590529.md) — asking a reviewer for a failing test (X article)
+- [raw/andyasprou-2137651080490029127.md](../raw/andyasprou-2137651080490029127.md) — replaying new checks on past pull requests (X post with four pages; vendor)
 
 ## Related
 

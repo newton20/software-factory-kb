@@ -51,9 +51,16 @@ sources:
   - raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md
   - raw/warpdotdev-2135441975000314037.md
   - raw/noahevans-2135839857742139567.md
-source_count: 48
+  - raw/JakeMRuth-2137226501023998063.md
+  - raw/JakeMRuth-2138697964323319870.md
+  - raw/kuanyu-2137904469585400292.md
+  - raw/poteto-2137749795133354178.md
+  - raw/andyasprou-2137651080490029127.md
+  - raw/BHolmesDev-2138680056377401591.md
+  - raw/news-ycombinator-com-item-51080911.md
+source_count: 55
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # Case Studies and Implementations
@@ -79,6 +86,8 @@ last_compiled: 2026-12-27
 | Integrations factory (ttul) | Company-internal factory | Over $100,000 a month at API prices | HN comments |
 | Model ladder swarm (Valentin Galfré) | One orchestrator session | Over 200 PRs merged in a day | Builder's article |
 | Issue triage app (Noah Evans) | Personal factory | 191 jobs done and 37 PRs merged in 20 hours | X post and screenshot |
+| Engineering cockpit (Jake Ruth) | Personal factory | One of five loops in full use | X post and diagram |
+| Invoice matching (Kuan Yu) | Client project, failed and rebuilt | 15 of 30 hard sets cleared with no false match; a vision agent cleared 6 | Builder's article |
 | 1,070-run coordinator | One orchestrator session | About 1,070 runs in six weeks | Reddit post |
 | Chief of Staff approver | Agent org chart | Bug to production in about two hours | Reddit post |
 | Orbi | Open-source engine | Audit flagged about 34% of 5,087 hosted-product tests for testing internals, 29% without one benign pattern (a rough size) | Reddit post |
@@ -94,6 +103,8 @@ last_compiled: 2026-12-27
 | Long Lake Nexus | Platform that produces agents | Draft quotes in minutes instead of hours (company claim, no measurements) | Company post |
 | Orca (Stably AI) | Five-person product team with shared bots | About 100 agents, down from about 400 in September | CEO's livestream (notes); vendor docs |
 | Grok Bot team (Lauren Tan) | Product team with a locked-down codebase | About 11,000 PRs in a month, about 0.5% reverted | Third-party recap of a talk |
+| Unreleased project (Lauren Tan) | One person, four others and cloud agents | 4,654 commits in a week, one reverted | Slides in an X post |
+| Polaris | Vendor that runs on its own product | Over 4,000 PRs a month; 22 drafted checks cut to 8 after a replay | Vendor X post |
 | Google Antigravity | Agent swarms for science | 63 merged PRs across 9 simulation engines | Vendor X post |
 | Warp Factories | Commercial platform | None given | Product docs |
 | agentrail Software Factory | Open-source control plane | Not yet verified end to end | README |
@@ -169,6 +180,16 @@ After 20 hours Evans reports "191 jobs done, up to 30 agents running at once, an
 
 [Human Attention and Approval Gates](human-attention-and-approval-gates.md) covers how the app divided the issues between agents and Evans.
 
+### Engineering cockpit (Jake Ruth)
+
+Jake Ruth, a product engineer at PostHog, calls the aim of a fully automated factory "just a trap", unless the product is very generic. Ruth's aim is "creating a feed of only actionable/tasteful decisions, and automating the rest" [Source: raw/JakeMRuth-2137226501023998063.md]. Five separate loops start from a one-minute tick on a laptop. They use agents from three vendors, and a dev box for most units of work [Source: raw/JakeMRuth-2137226501023998063.md; image 2137226501023998063_0.jpg]. Only the loop for Ruth's own pull requests is in full use, and the one for reviewing others is partly so [Source: raw/JakeMRuth-2137226501023998063.md; image 2137226501023998063_0.jpg]. For a first factory, Ruth suggests a single flow, such as a code review loop or a release checker [Source: raw/JakeMRuth-2138697964323319870.md]. The posts give a design and no results. [Factory Reference Architecture](factory-reference-architecture.md) has more on the design.
+
+### Invoice matching (Kuan Yu)
+
+This is a failure and then a rebuild. Kuan Yu spent two months, six rebuilds and more than $5,000 in tokens on software that matches supplier invoices with orders and deliveries. A real 50-page scan still matched no sets [Source: raw/kuanyu-2137904469585400292.md]. A product manager then worked out the right answers by hand from the paper and printed the app's 45 rules and went through the failures one by one. Kuan Yu "literally could not explain how my own software worked without opening Claude" [Source: raw/kuanyu-2137904469585400292.md].
+
+In the version that worked, models only read the documents, and plain code makes every decision about money. On 30 hard sets it cleared 15 with no false match. A vision agent that cost $13.10 cleared 6 [Source: raw/kuanyu-2137904469585400292.md]. Afterward, 43 agents from three vendors got the written notes but no source code. In six hours they rebuilt 30 of 33 product claims on sample invoices, "And they rebuilt 0% of what a customer actually pays for". Their text recognition matched no sets, and they had to guess 15 rules about money that only an operations lead can answer [Source: raw/kuanyu-2137904469585400292.md]. All figures are the author's own.
+
 ## Company factories
 
 ### StrongDM
@@ -223,9 +244,19 @@ Orca's team of five builds an open-source app for running coding agents, and run
 
 By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull requests in a month, with about 227 contributors in October and about 0.5% of pull requests reverted. Tan says she shipped about 3,000 pull requests herself in the same month, and that about 70% of her tokens go to verification [Source: raw/DunNewtonLiu-2123662682910015582.md]. The team relies on strict architecture rules and lint more than on review, and reaching that level of trust took about six months [Source: raw/DunNewtonLiu-2123662682910015582.md]. A reply points out that "A bad PR can survive without a revert" [Source: raw/DunNewtonLiu-2123662682910015582.md]. The methods are covered in [Building an AI Code Review Bot and Reducing AI Slop](ai-code-review-bot-and-slop.md).
 
+### Unreleased project (Lauren Tan)
+
+On December 29 Tan described a newer project, managed in Grok Build, with four other people and with Tan still "quite in the loop". It is "very light on skills and unstructured text", with "a ton of mechanical enforcement" instead [Source: raw/poteto-2137749795133354178.md]. Three agent projects share the work: one for features, one for performance, and a coordinator. There are no pull requests. Everything goes through one merge queue, the only writer to main [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_0.jpg]. In the week of December 22 it landed 4,654 commits and reverted one [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_1.png]. The queue stopped 227 defects [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_2.jpg], and the work used 67,223 cloud agents [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_3.jpg]. The product is not released, so nobody outside can judge its quality yet. [Building an AI Code Review Bot](ai-code-review-bot-and-slop.md) covers the review rules, and [Factory Reference Architecture](factory-reference-architecture.md) covers the queue.
+
+### Polaris
+
+Polaris sells a shared workspace for coding agents and says it ships more than 4,000 pull requests a month [Source: raw/andyasprou-2137651080490029127.md]. Its agents share a bug board. One agent claims a bug "so two other sessions do not open duplicate PRs". It then records the symptom, the root cause, the commit that introduced the bug, and proof that the fix held in production for an hour [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_0.jpg]. These records became part of the input for automatic checks. [The Outer Loop](outer-loop-improving-the-factory.md) has the result.
+
 ## Products and toolkits
 
 **Warp Factories.** A foreman routes work items from Slack, GitHub, Linear or Jira to workers through blueprint stages (default: research, triage, planning, implementation, security checks, review) with a plan-review gate. Definitions are code under an Open Factory Spec; metrics cover spend, autonomy and adoption, with scorers, benchmarks and self-improvement proposals. Warp advises one factory per set of repositories that ship together [Source: raw/docs-warp-dev-platform-software-factory.md]. Since 22 December teams can also publish and version their own shared parts, such as blueprints, workers and skills, for use in several factories, by Warp's own announcement [Source: raw/warpdotdev-2135441975000314037.md]. [The Outer Loop](outer-loop-improving-the-factory.md) explains how updates reach them.
+
+In a December 31 article, Ben Holmes of Warp describes the format, which is open source under the MIT license. Holmes says that all of Warp's own coding agents run from such files, in separate factories for engineering, marketing, data science and developer experience [Source: raw/BHolmesDev-2138680056377401591.md]. [Factory Reference Architecture](factory-reference-architecture.md) lists the parts and the objections.
 
 **Google Antigravity.** Google says researchers used Gemini models in Antigravity, its agent product, to run parallel agent swarms. It claims that agents sped up 9 of the 10 most-cited open-source simulation engines through 63 merged pull requests, by up to 54%. It also claims better accuracy scores on hard protein targets from an unmodified AlphaFold 3, and more than 800 enzymes designed and tested in the lab [Source: raw/antigravity-2133353958206845109.md]. All of this is a vendor describing its own product. The post does not say how many agents ran, for how long, or whether a manager agent led them, so it cannot be matched to this knowledge base's meaning of HPMA. One reply trusts the merged pull requests most, because outside maintainers had to accept them. Others ask what happened to the tenth engine and how many changes people had to edit first; no answer was recorded [Source: raw/antigravity-2133353958206845109.md].
 
@@ -303,6 +334,13 @@ By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull reque
 - [raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md](../raw/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-.md) — redesigning test selection after a 25-fold rise in CI jobs (vendor)
 - [raw/noahevans-2135839857742139567.md](../raw/noahevans-2135839857742139567.md) — a personal app that sorts agent-filed issues and routes them to machines and models (X post and screenshot)
 - [raw/warpdotdev-2135441975000314037.md](../raw/warpdotdev-2135441975000314037.md) — shared parts for Warp Factories, and a reply promoting Orbi (vendor announcement)
+- [raw/JakeMRuth-2137226501023998063.md](../raw/JakeMRuth-2137226501023998063.md) — the personal factory of a PostHog engineer (X post with a diagram)
+- [raw/JakeMRuth-2138697964323319870.md](../raw/JakeMRuth-2138697964323319870.md) — Ruth's two common mistakes and where to start (X post)
+- [raw/kuanyu-2137904469585400292.md](../raw/kuanyu-2137904469585400292.md) — a failed and rebuilt invoice-matching project, and a 43-agent rebuild from notes (X article)
+- [raw/poteto-2137749795133354178.md](../raw/poteto-2137749795133354178.md) — slides on a week of an unreleased project (X post with images)
+- [raw/andyasprou-2137651080490029127.md](../raw/andyasprou-2137651080490029127.md) — a vendor's shared bug board and the checks made from it (X post with four pages)
+- [raw/BHolmesDev-2138680056377401591.md](../raw/BHolmesDev-2138680056377401591.md) — Warp's published factory format (X article by a vendor employee)
+- [raw/news-ycombinator-com-item-51080911.md](../raw/news-ycombinator-com-item-51080911.md) — commenters ask what such factories produce (HN thread; the article it discusses is not held)
 
 ## Related
 
@@ -324,6 +362,7 @@ By @DunNewtonLiu's recap of her talk, Tan's team shipped about 11,000 pull reque
 ## Open Questions
 
 - Nearly every number here is self-reported. Which cases have any external check (Mastra's PR counts are verifiable on GitHub; GRIMM, Snowflake and StrongDM spend figures are not)?
+- What do these factories actually produce? On Hacker News, embedding-shape says that most of the time people share the design of a factory "but never any outputs", and that the few results shown look "utterly broken" [Source: raw/news-ycombinator-com-item-51080911.md]. **Compiler analysis.** Many cases above report counts of changes and say little about the quality of the product.
 - Yegge's figures come from auto-captions ("five billion a day of tokens," 22 accounts). Confirm against slides or a written source.
 - The Matan Grinberg material is a ~1,000-word caption excerpt plus chapter titles; the "70% AI-written" claim needs the full transcript.
 - piotr_minkowski's posts describe the design and link a demo and a showcase repo, but give no results. Does the public repo show the factory running? Asked about parallel tasks that touch the same files, the author said they resolve conflicts themselves for now or instruct the agent during PR review [Source: raw/piotr_minkowski-2125346335046119426.md]. Does the planner do anything to prevent such overlaps?

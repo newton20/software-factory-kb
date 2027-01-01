@@ -30,9 +30,11 @@ sources:
   - raw/orca-dev-docs-cli-orchestration.md
   - raw/youtube-cNn7L4-tmKs.md
   - raw/orca-dev-docs-cli-automations.md
-source_count: 27
+  - raw/JakeMRuth-2137226501023998063.md
+  - raw/hexudong08-2138545081485590529.md
+source_count: 29
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # HPMA Runtime Design
@@ -103,6 +105,8 @@ The human is the scarce resource, so the runtime must batch and contextualize wh
 
 cos-kit generates systemd units for an always-on Linux VM (web UI, wake loop, log ingest, daily review), can run across SSH workers, and can swap any agent between Claude, Codex and Antigravity "on the fly", with automatic fallback on headless wakes [Source: raw/elsehow-cos-kit.md]. lispm requires host independence (operation in a clean `emacs -Q`) [Source: raw/github-com-lispmachinelab-lispm-issue-221.md]. Harness independence also protects against model churn, which Yegge says forces him to "burn it down and rewrite it about every two months" [Source: raw/youtube-SRhXgeNluIk.md].
 
+Two small setups show what always-on means in practice. Jake Ruth's loops start from a clock on a laptop. Nothing runs while it sleeps or its terminal app is closed, which "cost 21 hours this weekend" [Source: raw/JakeMRuth-2137226501023998063.md; image 2137226501023998063_0.jpg]. Xudong tested the opposite of one long session: each message starts a new one, which reads a state file, answers, updates the file and exits. Two messages cost $0.043 and $0.048, and the second session answered correctly from the first one's notes. The weak point is that "whatever isn't in the state file is gone" [Source: raw/hexudong08-2138545081485590529.md]. Xudong has not tested this over weeks.
+
 ## Requirements mapped to systems
 
 | Requirement | cos-kit | lispm#221 | GRIMM | Others |
@@ -171,6 +175,8 @@ The letter warns that keeping agent swarms from going rogue is hard and gives re
 - [raw/orca-dev-docs-cli-orchestration.md](../raw/orca-dev-docs-cli-orchestration.md) — worker and dispatch rules (vendor docs)
 - [raw/youtube-cNn7L4-tmKs.md](../raw/youtube-cNn7L4-tmKs.md) — notes on the Orca CEO's livestream, from a written recap (vendor)
 - [raw/orca-dev-docs-cli-automations.md](../raw/orca-dev-docs-cli-automations.md) — schedules and prechecks (vendor docs)
+- [raw/JakeMRuth-2137226501023998063.md](../raw/JakeMRuth-2137226501023998063.md) — loops that depend on a clock on one laptop, and 21 lost hours (X post with a diagram)
+- [raw/hexudong08-2138545081485590529.md](../raw/hexudong08-2138545081485590529.md) — one new session per message, with its state in a file (X article)
 
 ## Related
 

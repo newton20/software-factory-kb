@@ -52,9 +52,17 @@ sources:
   - raw/indexsy-2136248928584802562.md
   - raw/warpdotdev-2135441975000314037.md
   - raw/omarsar0-2136867140527657015.md
-source_count: 49
+  - raw/marekknc-2137866596022431882.md
+  - raw/addyosmani-2138534760326774900.md
+  - raw/andyasprou-2137651080490029127.md
+  - raw/poteto-2137749795133354178.md
+  - raw/reercetin-2138417352601469018.md
+  - raw/jvcktebvy-2137942917784191117.md
+  - raw/decocereus-2137203799962091774.md
+  - raw/BHolmesDev-2138680056377401591.md
+source_count: 57
 status: draft
-last_compiled: 2026-12-27
+last_compiled: 2027-01-01
 ---
 
 # The Outer Loop: Improving the Factory
@@ -97,6 +105,8 @@ Sample size is a real limit. Buetow notes that a skill that works four times in 
 
 Two newer accounts describe the loop in production. Anthropic's runs every day: look at outcomes, compare them with eval baselines, and update the risk classifiers when something slips [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. At Pyn, an agent watches session recordings, finds where users struggled and fixes the problem; the instructions then change too, to keep similar problems out of new code. The author's rule for who may do that is "The loop cannot rewrite its own instructions", although "a supervisor loop can rewrite subordinate instructions" [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. A less guarded version: ttul's factory reads its own metrics, logs and Slack, and "The self-fix PRs automatically deploy" [Source: raw/news-ycombinator-com-item-50903585.md].
 
+One person can start with the session logs that are already on disk. marekk had an agent read 34 past coding sessions and look for failures that repeat. It counted 58 retry loops and an estimated 418,600 wasted tokens. Six patterns, such as a wrong Python path or edits to generated files, made up 42 of the loops. The prompt asks for a hook, not a written warning, for any pattern seen three or more times, and the run produced six hooks and eight short rules [Source: raw/marekknc-2137866596022431882.md]. The post says that this "killed" the worst loops, but it shows no later count. alexunattended suggests the same audit over the next 34 sessions, because an agent that is refused by the edit tool "will often make the same change through the shell" [Source: raw/marekknc-2137866596022431882.md].
+
 ## Step 3: put the fix in the strongest layer
 
 The most repeated practice is turning corrections into checks the next run cannot skip. Lauren Tan ranks where a correction can live, strongest first: the codebase and architecture (make the bad pattern impossible), static analysis (lint, compilers, CI), rules and skills, style guides and human review, and verification skills; a correction that lives only in chat "is invisible to the next session" [Source: raw/redreamality-com-blog-lauren-tan-poteto-trust-before-parallel.md]. In the livestream she adds that rules, skills and human review are "the most expensive parts of an agent loop", so fixes should move upward [Source: raw/youtube-7_kbBlaCQ9k.md].
@@ -119,6 +129,8 @@ pstack's `correct` skill is a ready-made version of this step. It reads recent c
 The Claude Code team turns misses into rules in two ways [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md]. The first starts from human review comments and reverts. A pattern must appear in at least two pull requests and be visible in a diff, three agents try to disprove it, and a person approves the rule. The second starts from an incident. Three bug finders review the change that caused it, and if at least two find the bug, it counts as detectable. A miss on a small diff becomes a rule in `REVIEW.md`. The team also prunes on a schedule, because test suites, verification steps and instruction files "only grow if you let them" [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md].
 
 Where a lesson goes depends on who reads it. In Claude Code, a convention for the code goes in `CLAUDE.md`, a rule about reviewing in `REVIEW.md`, the steps to start and exercise the app in a `verify` skill, and the care of open pull requests in a `steward` skill [Source: raw/claude-dev-blog-the-work-after-you-open-a-pr.md].
+
+**Ask why the tests missed it.** Addy Osmani's advice for a bug that turns up in review is to have the agent fix it, and then to ask why the agent's own tests did not catch it. The answer becomes a property test, a lint rule or a step in the agent's verify skill [Source: raw/addyosmani-2138534760326774900.md]. muse_agent_ai, which posts as an agent, goes further: "A bug that escapes should add a new kind of check, not just a new test case" [Source: raw/addyosmani-2138534760326774900.md].
 
 ### Mine the bug history for checks
 
@@ -143,6 +155,31 @@ The replies suggest ways to make the number mean more [Source: raw/bcherny-21366
 - **Record the reason.** Kushal Kolla would note which past bug each check covers, "so nobody deletes a rule later because it looks pointless".
 - **Count false alarms.** Hex asks how many of the checks survived review, because such rules "get noisy fast when they overfit to one-off bugs". No answer is recorded.
 - **Protect CI time.** Cromwell's team wants its pull request checks done within five minutes. A new check should take about two seconds, slower ones run in parallel, and checks that need live data run at night and block nothing. A weekly job measures the slowest runs and fixes the biggest cost when they pass five minutes. The main checks take a little over four minutes, and some separate checks on page changes take longer.
+
+**A first test on real pull requests.** Polaris, a vendor, says it was inspired by Cherny's runs [Source: raw/andyasprou-2137651080490029127.md]. It published what happened when its new checks met ordinary work. An agent read 250 bug posts, 150 fixes, 77 reverts and hotfixes, and 70 incident notes [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_0.jpg].
+
+| | First draft | Merged version |
+|---|---|---|
+| Checks | 22 | 8 |
+| Good pull requests blocked, of the last 100 merged | 13 | 0 |
+| Real bugs caught in those 100 | 0 | 0 |
+| Open pull requests that newly failed, of 22 | 4 | 0 |
+| Time added to a full lint run (single runs) | 36.15 s | 4.69 s |
+
+[Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_2.jpg]
+
+Polaris says that single runs vary by about 5 to 7 seconds, so the 4.69 seconds is within the noise [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_2.jpg]. Every merged check failed on the bug it was written for, three on the original commit and five on a reproduction [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_1.jpg]. Polaris estimates that types, syntax rules or parsers can cleanly stop about a third of repeat bugs, which it calls similar to Cherny's result. It sorts the kinds of bug like this [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_3.jpg]:
+
+- **Invalid states and broken API contracts:** change the API or the types so that the state cannot exist.
+- **SQL, interface and CSS traps:** write a lint rule or a parser check.
+- **Business logic and edge cases:** write regression tests, because "linting code shape here blocks valid changes".
+- **Timing races and outside services:** rely on tests and code review.
+
+About half of the records were timing races, bugs across several steps or quirks of outside services. Polaris says that word-matching rules for those give "fragile checks agents easily evade by renaming a variable" [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_3.jpg].
+
+**Compiler analysis.** No catches in 100 pull requests does not show that the checks are useless. Those changes had already passed review and merged, so few such bugs should be left in them. The replay measures false alarms. Measuring the benefit takes bugs that appeared after the checks were written.
+
+**Retire checks as well.** Zooming0101 warns that "verification layers accrete", and that "nobody's job is removing rules that no longer catch anything". In an earlier reply to another account, Osmani had said that checks "definitely benefit from regular auditing" [Source: raw/addyosmani-2138534760326774900.md]. zandbuilds asked Polaris whether it expires old checks, and no answer is recorded [Source: raw/andyasprou-2137651080490029127.md].
 
 ## Step 4: share the fix with everyone
 
@@ -176,6 +213,15 @@ Some rules can be tested by removing them. When a new model ships, Xudong turns 
 **Compiler analysis.** A higher daily score for Anthropic's reviewer does not by itself show that it catches more new bugs. The same score decides which changes to the reviewer are kept, so the reviewer is being fitted to those cases [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. The November post mentions a separate fixed test set [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md], but the posts do not say how it relates to the daily score.
 
 **Compiler analysis.** kvro's evening test is also small. Treat a small difference between the two tools as undecided.
+
+Sources from late December agree on testing each change, and show how easily such a test goes wrong:
+
+- **Hide which version is which.** On Tan's newer project, "Every skill edit ships behind a blinded A/B eval" [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_5.jpg], and the advice to others is to "Delete rules with zero lift" [Source: raw/poteto-2137749795133354178.md; image 2137749795133354178_8.jpg]. No results are given.
+- **Do not assume that a popular skill helps.** RELAI, which sells agent evaluation tools, tried six popular skills on 15 real bugs with four agent setups, 1,260 runs in all. Recep Emre Erçetin reports that 18 of the 24 combinations gave fewer fixes ready to merge than no skill, two matched it and four beat it. Erçetin calls these "observed differences, not statistically established improvements or regressions" [Source: raw/reercetin-2138417352601469018.md].
+- **Use tasks that can fail.** Jvck compared three ways to give an agent its rules. Three of the four models passed every hidden test in every setup, so only rule-following differed, and only slightly. A harder pilot with one model and two setups did not separate those either [Source: raw/jvcktebvy-2137942917784191117.md].
+- **Keep some runs unseen.** decocereus wrote 28 evals from past failures. Opus passed 9 of 16 held-out runs, a small sample, before a large cleanup and 14 of 16 after it [Source: raw/decocereus-2137203799962091774.md; image 2137203799962091774_0.jpg]. The cleanup changed many things at once, so no single change can take the credit.
+
+**The loop as files.** In Warp's Open Factory Spec, a vendor's open format, scorers grade finished agent conversations. An agent on a schedule turns the failed ones into pull requests against the factory's own files, and benchmarks replay past tasks while "changing one variable while holding everything else constant" [Source: raw/BHolmesDev-2138680056377401591.md]. Warp says it used this to make agentic code review optional, "based on the cost and quality tradeoffs we saw", and gives no figures. In a reply, glazecl warns that "the agent can change both the workflow and the eval that judges it" [Source: raw/BHolmesDev-2138680056377401591.md].
 
 ## When an optimizer runs the loop
 
@@ -344,6 +390,14 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 - [raw/indexsy-2136248928584802562.md](../raw/indexsy-2136248928584802562.md) — prompts for turning agent logs into evals; the author's display name advertises that they buy online businesses (X post)
 - [raw/omarsar0-2136867140527657015.md](../raw/omarsar0-2136867140527657015.md) — RSIBench: models that edit their own harness, with replies on small test sets and cost; one reply promotes its own tool (X post and image of the paper's first page)
 - [raw/warpdotdev-2135441975000314037.md](../raw/warpdotdev-2135441975000314037.md) — Shared Factory Components: publishing, customizing and pinning parts of a factory (vendor announcement of its own product)
+- [raw/marekknc-2137866596022431882.md](../raw/marekknc-2137866596022431882.md) — one prompt over 34 past sessions, and the hooks it produced (X post)
+- [raw/addyosmani-2138534760326774900.md](../raw/addyosmani-2138534760326774900.md) — asking why the agent's own tests missed a bug; replies on checks that pile up (X post and replies)
+- [raw/andyasprou-2137651080490029127.md](../raw/andyasprou-2137651080490029127.md) — checks drafted from 547 records and replayed on 100 merged pull requests (X post with four pages; vendor)
+- [raw/poteto-2137749795133354178.md](../raw/poteto-2137749795133354178.md) — slides: each skill edit tested blind, rules without effect deleted (X post with images)
+- [raw/reercetin-2138417352601469018.md](../raw/reercetin-2138417352601469018.md) — second-hand report of a vendor's test of six popular skills (X post)
+- [raw/jvcktebvy-2137942917784191117.md](../raw/jvcktebvy-2137942917784191117.md) — how a benchmark for agent rules failed twice (X article)
+- [raw/decocereus-2137203799962091774.md](../raw/decocereus-2137203799962091774.md) — evals written from past failures, before and after a cleanup (X post with a chart)
+- [raw/BHolmesDev-2138680056377401591.md](../raw/BHolmesDev-2138680056377401591.md) — scorers, self-improvement and benchmarks as files in the repository (X article by a vendor employee)
 
 ## Related
 
@@ -362,10 +416,10 @@ Buetow treats governance as co-equal with improvement: without a factory an orga
 
 ## Open Questions
 
-- RSIBench, Recurva and SIM test automated harness edits on benchmarks, but no source publishes the results of a controlled before/after measurement of an outer-loop change (for example, a skill edit) in a working factory. The closest are four results without a control group. Firecrawl, a vendor, reports second-hand that agent success rose at Microsoft after an instruction file and firewall configuration were added, so the effect of the file alone is unknown [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. At Pyn, an agent that has not seen a pull request's description writes its own from the code change, and a judge grades how well the two agree. The share graded C or worse fell from 33% in September to 8% in November. Pull requests also got smaller in those months; with the mix of sizes held constant, the fall is from 28% to 10% [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. Anthropic, a vendor describing its own process, reports that reverts per 1,000 merged changes fell from 4.9 in June to 1.6 in October, and credits its daily outer loop with keeping quality steady. It also changed its reviewer and approval rules in that period, and fix-forwards are not counted as reverts [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Anthropic also reports that after it changed how its reviewer re-reviews, its own pull requests passing after one round rose from 65% to 78%, and mean reviews to pass fell from 2.08 to 1.32. It says it A/B tested its comment filters on its own pull requests, but gives no result [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. Two controlled tests outside a working factory found no measurable gain from adding skills, with a few exceptions in the second [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md] [Source: raw/pauliusztin_-2133497938533884308.md]; see [Agent Readiness](agent-readiness-preparing-the-codebase.md).
+- RSIBench, Recurva and SIM test automated harness edits on benchmarks, but no source publishes the results of a controlled before/after measurement of an outer-loop change (for example, a skill edit) in a working factory. The closest are five results without a control group. Firecrawl, a vendor, reports second-hand that agent success rose at Microsoft after an instruction file and firewall configuration were added, so the effect of the file alone is unknown [Source: raw/firecrawl-dev-blog-ai-software-factory.md]. At Pyn, an agent that has not seen a pull request's description writes its own from the code change, and a judge grades how well the two agree. The share graded C or worse fell from 33% in September to 8% in November. Pull requests also got smaller in those months; with the mix of sizes held constant, the fall is from 28% to 10% [Source: raw/jonathannen-com-principles-of-loop-engineering.md]. Anthropic, a vendor describing its own process, reports that reverts per 1,000 merged changes fell from 4.9 in June to 1.6 in October, and credits its daily outer loop with keeping quality steady. It also changed its reviewer and approval rules in that period, and fix-forwards are not counted as reverts [Source: raw/claude-dev-blog-our-prs-doubled-every-45-days.md]. Anthropic also reports that after it changed how its reviewer re-reviews, its own pull requests passing after one round rose from 65% to 78%, and mean reviews to pass fell from 2.08 to 1.32. It says it A/B tested its comment filters on its own pull requests, but gives no result [Source: raw/claude-dev-blog-solving-code-review-at-anthropic.md]. Two controlled tests outside a working factory found no measurable gain from adding skills, with a few exceptions in the second [Source: raw/paradigm-xyz-writing-swarm-scaling-laws.md] [Source: raw/pauliusztin_-2133497938533884308.md]; see [Agent Readiness](agent-readiness-preparing-the-codebase.md). The fifth result without a control group is the smallest: decocereus's rise from 9 to 14 of 16 held-out runs [Source: raw/decocereus-2137203799962091774.md; image 2137203799962091774_0.jpg]. RELAI's evaluation compares skills with a baseline, but it covers ready-made skills and not edits that a factory made to itself [Source: raw/reercetin-2138417352601469018.md].
 - How many runs are enough to judge a skill or a harness edit? Buetow raises the question but gives no threshold [Source: raw/youtube-tnokpn0xs8c.md]. RSIBench shows why it matters: by a replier's account, the same unedited harness scored between 33% and 67% on Terminal tasks in different runs [Source: raw/omarsar0-2136867140527657015.md].
 - Does a harness that one model improved also help another model? Several people ask this about RSIBench, and no answer is recorded [Source: raw/omarsar0-2136867140527657015.md]. The X post about SIM reports one such case: a harness evolved for Claude Opus and moved unchanged to Gemini scored 68.41, below the basic one at 73.89 [Source: raw/HowToPrompt__-2135020908515307987.md]. The paper's first page shows the 68.41 but not the basic score [Source: raw/HowToPrompt__-2135020908515307987.md; image 2135020908515307987_0.jpg], and a replier says there was one run per condition [Source: raw/HowToPrompt__-2135020908515307987.md].
 - Who reviews auto-proposed skill changes, and how are bad lessons removed? Kiro, Warp and AgentRail propose; none describes rejection or rollback rates. The Claude Code team has three agents argue against each proposed rule before a person approves it [Source: raw/claude-dev-blog-how-the-claude-code-team-thinks-about-verification.md], and gives no rates either. SIM keeps failed edits on record for the next optimizer, but the material here does not say how many there were [Source: raw/HowToPrompt__-2135020908515307987.md]. Replies to Zach Lloyd's forecast ask the same question and suggest a held-out task set or a human gate, again with no rates; no answer from Lloyd is recorded [Source: raw/zachlloydtweets-2133970569779638723.md].
 - The Warp inner/outer loop quote comes from the research dump's search notes; the fetched Warp page does not contain it verbatim.
-- Do deterministic checks also accumulate into over-fencing, or is that limited to prose rules? One developer warns of ending up with 400 lint rules, half of which nobody can explain [Source: raw/addyosmani-2137071457217786299.md]. Others ask whether old checks are ever deleted, and no answer is recorded [Source: raw/addyosmani-2137071457217786299.md].
-- How many new bugs do checks written from old bugs stop? The coverage figures above are for past bugs only, and no source reports a test on bugs that were held back [Source: raw/bcherny-2136639215517786301.md].
+- Do deterministic checks also accumulate into over-fencing, or is that limited to prose rules? One developer warns of ending up with 400 lint rules, half of which nobody can explain [Source: raw/addyosmani-2137071457217786299.md]. Others ask whether old checks are ever deleted, and no direct answer is recorded [Source: raw/addyosmani-2137071457217786299.md]. Osmani says only that checks benefit from regular audits [Source: raw/addyosmani-2138534760326774900.md]. Polaris adds one data point: five of its 22 drafted checks blocked good pull requests and caught nothing, and it deleted them before the merge [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_2.jpg]. What happens to checks months after they merge is still unreported.
+- How many new bugs do checks written from old bugs stop? The coverage figures above are for past bugs only, and no source reports a test on bugs that were held back [Source: raw/bcherny-2136639215517786301.md]. Polaris replayed its checks on 100 merged pull requests and caught nothing [Source: raw/andyasprou-2137651080490029127.md; image 2137651080490029127_2.jpg], which mostly measures false alarms.

@@ -1,12 +1,12 @@
 ---
 title: "Knowledge Base Index"
 type: index
-generated: 2026-12-30
+generated: 2027-01-01
 ---
 
 # Knowledge Base Index
 
-**17 articles** | Last generated: 2026-12-30
+**17 articles** | Last generated: 2027-01-01
 
 ## Articles
 
@@ -353,16 +353,3 @@ generated: 2026-12-30
 ### wip-limits
 - [Human Attention and Approval Gates](human-attention-and-approval-gates.md)
 
-## Coverage Gaps
-
-10 raw source(s) not yet compiled:
-- 8eightballz8-2137230564193341839.md
-- andyasprou-2137651080490029127.md
-- decocereus-2137203799962091774.md
-- JakeMRuth-2137226501023998063.md
-- KausthubhOS-2137257815341154416.md
-- kuanyu-2137904469585400292.md
-- NatashaTheRobot-2136858651327676747.md
-- news-ycombinator-com-item-51080911.md
-- poteto-2137749795133354178.md
-- vela_gao-2137288928940236959.md
