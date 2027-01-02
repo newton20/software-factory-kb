@@ -1644,5 +1644,58 @@
     "source_method": "github_api",
     "comments": 1,
     "fetched_at": "2027-01-01T22:16:15.299Z"
+  },
+  "https://x.com/omarsar0/status/2139002712696254915": {
+    "status": "fetched",
+    "file": "raw/omarsar0-2139002712696254915.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [
+      "https://arxiv.org/abs/2612.49975",
+      "https://academy.dair.ai/papers/curbing-reward-hacking-in-ai-agent-swarms-performing-knowledge-work-evidence-fro-2612.49975"
+    ],
+    "fetched_at": "2027-01-02T17:00:32.461Z",
+    "replies_fetched": 100
+  },
+  "https://x.com/pdiscoveryio/status/2139127594142621874": {
+    "status": "fetched",
+    "file": "raw/pdiscoveryio-2139127594142621874.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_text",
+    "links_found": [
+      "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+      "https://twitter.com/i/status/2138898417078419763"
+    ],
+    "fetched_at": "2027-01-02T17:00:33.231Z",
+    "replies_fetched": 8
+  },
+  "https://x.com/swordenium/status/2138792721649205434": {
+    "status": "fetched",
+    "file": "raw/swordenium-2138792721649205434.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2027-01-02T17:00:34.474Z",
+    "replies_fetched": 25
+  },
+  "https://x.com/kevintheo/status/2138626711298212288": {
+    "status": "fetched",
+    "file": "raw/kevintheo-2138626711298212288.md",
+    "type": "x_article",
+    "source_method": "x_api_v2_article_plain_text",
+    "links_found": [
+      "https://x.com/i/article/2138614891095166976"
+    ],
+    "fetched_at": "2027-01-02T17:00:35.316Z",
+    "replies_fetched": 76
+  },
+  "https://x.com/ITS_MSW/status/2138317662845300969": {
+    "status": "fetched",
+    "file": "raw/ITS_MSW-2138317662845300969.md",
+    "type": "tweet",
+    "source_method": "x_api_v2_note_tweet_text",
+    "links_found": [],
+    "fetched_at": "2027-01-02T17:00:36.312Z",
+    "replies_fetched": 0
   }
 }
